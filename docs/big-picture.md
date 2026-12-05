@@ -10,7 +10,9 @@ allocation and service posting, so an agent can run it end to end (README).
 
 ## In scope
 - The service order lifecycle: release/reopen, quote to order, allocation, posting and preview, undo of shipment and
-  consumption, price adjustment, suggestions, standalone billing (CLAUDE.md issue sections).
+  consumption, price adjustment and suggestions ([CLAUDE.md](../.claude/CLAUDE.md) issue sections).
+- Standalone service billing (#22), loaner lending and receipt (#26), service contract lifecycle (#24) and contract
+  periodic processing (#25), as documented in [CLAUDE.md](../.claude/CLAUDE.md).
 - Scope was set by Gunnar's decision of 31.10.2026 (service order lifecycle). UNVERIFIED (from architect memory, 02.11.2026).
 
 ## Out of scope
@@ -18,15 +20,18 @@ allocation and service posting, so an agent can run it end to end (README).
   UNVERIFIED (from architect memory, 24.11.2026).
 
 ## Neighbours and ownership
-- Depends on Foundation 28.0.16.1; posting confirmation uses Foundation's public `Confirm Gate ori`/`Msg Confirm ori`
-  (first in Foundation 28.0.11) (CLAUDE.md, verified).
+- Depends on Foundation 28.0.16.1 ([app/app.json](../app/app.json), verified). Posting confirmation uses Foundation's
+  public `Confirm Gate ori`/`Msg Confirm ori`, first in Foundation 28.0.11
+  ([CLAUDE.md, Service.Quote.MakeOrder](../.claude/CLAUDE.md#servicequotemakeorder-5), verified).
 - Own posting gate `Svc Posting Gate ori` (CLAUDE.md, verified).
 
 ## Standing design rules
 | Rule | Date | Source |
 |---|---|---|
-| Own posting gate and permission sets; preview never gated | 29.09.2026 | CLAUDE.md lists the gate (verified); rule UNVERIFIED (memory) |
-| Posting and MakeOrder types always commit | 13.10.2026 | UNVERIFIED (memory) |
+| Own posting gate and permission sets. `Service.Order.PreviewPost` is discoverable only with `BIFROST SvcPost ori`, but runs no posting gate itself. | Verified 05.12.2026 | [SvcOrderPreviewImpl.Codeunit.al](../app/src/Post/SvcOrderPreviewImpl.Codeunit.al), `IsEnabled` and `GetNotes` |
+| `Service.Document.PreviewPost` enforces the posting gate at runtime for standalone invoices and credit memos. | Verified 05.12.2026 | [SvcDocPreviewImpl.Codeunit.al](../app/src/Document/SvcDocPreviewImpl.Codeunit.al), `ExecuteBifrostTask` / `Gate.AssertCanPost` |
+| `Service.Order.AdjustPrice` requires the write gate even with `preview: true`; the read role is refused. | Verified 05.12.2026 | [SvcPriceAdjustImpl.Codeunit.al](../app/src/Price/SvcPriceAdjustImpl.Codeunit.al), `ExecuteBifrostTask` / `WriteCheck.AssertCanWrite` and `GetEffect` |
+| `Service.Order.Post` and `Service.Quote.MakeOrder` commit even with Omit Commit. `Service.Shipment.Undo` and `Service.Consumption.Undo` commit only without Omit Commit; otherwise they stay in the caller's transaction. | Verified 05.12.2026 | [CLAUDE.md](../.claude/CLAUDE.md), #7, #5 and #20 contracts |
 | `application` 28.0.0.0 | 26.11.2026 | app.json (verified) |
 | Three-part names | 16.10.2026 | AGENTS/CLAUDE (verified) |
 
