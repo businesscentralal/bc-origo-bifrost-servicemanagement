@@ -53,6 +53,39 @@ codeunit 97741 "Svc Order Preview Tests ori"
     end;
 
     [Test]
+    procedure Scenario_AC07_OrderPreview_RollsBack()
+    begin
+        // Story #58 AC07-AC10 | Time: none | Risk: a read-typed preview commits or consumes numbers.
+        CheckPreviewReadOnly(1033);
+        CheckPreviewReadOnly(1039);
+    end;
+
+    local procedure CheckPreviewReadOnly(LanguageId: Integer)
+    var
+        Header: Record "Service Header";
+        Setup: Record "Service Mgt. Setup";
+        NoSeries: Codeunit "No. Series";
+        Preview: JsonObject;
+        OrderNo: Code[20];
+        ShipmentNextNo: Code[20];
+        InvoiceNextNo: Code[20];
+    begin
+        PostData.CreateOrder(Header);
+        OrderNo := Header."No.";
+        Commit();
+        Setup.Get();
+        ShipmentNextNo := NoSeries.PeekNextNo(Setup."Posted Service Shipment Nos.", Header."Posting Date");
+        InvoiceNextNo := NoSeries.PeekNextNo(Setup."Posted Service Invoice Nos.", Header."Posting Date");
+        Preview := PostData.Preview(OrderNo, 'true', '', 'true', LanguageId);
+        PostData.AssertSuccess(Preview);
+        Assert.IsTrue(PostData.BooleanValue(Preview, 'rollback'), 'AC07 rollback true.');
+        Assert.AreEqual(0, PostData.PostedShipments(OrderNo), 'AC08 no posted shipment.');
+        Assert.AreEqual(0, PostData.PostedInvoices(OrderNo), 'AC08 no posted invoice.');
+        Assert.AreEqual(ShipmentNextNo, NoSeries.PeekNextNo(Setup."Posted Service Shipment Nos.", Header."Posting Date"), 'AC09 shipment number unchanged.');
+        Assert.AreEqual(InvoiceNextNo, NoSeries.PeekNextNo(Setup."Posted Service Invoice Nos.", Header."Posting Date"), 'AC10 invoice number unchanged.');
+    end;
+
+    [Test]
     procedure Scenario_AC11_OmitCommit_PreconditionFailed()
     var
         Header: Record "Service Header";

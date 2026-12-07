@@ -29,6 +29,22 @@ codeunit 97759 "Svc Doc Contract Tests ori"
         CheckCatalogue("Message Type ori"::"Service.Invoice.GetShipmentLines", 'get service shipments', 'sækja þjónustuafhendingar');
     end;
 
+    [Test]
+    procedure Scenario_AC04_DocPreview_Catalogue_Outbound()
+    begin
+        // Story #58 AC04 | Time: none | Risk: catalogue direction drifts from Outbound.
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(true, 'Service.Document.PreviewPost', 1033), 'messageDirection'), 'Catalogue direction 1033.');
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(true, 'Service.Document.PreviewPost', 1039), 'messageDirection'), 'Catalogue direction 1039.');
+    end;
+
+    [Test]
+    procedure Scenario_AC05_DocPreview_Contract_Outbound()
+    begin
+        // Story #58 AC05 | Time: none | Risk: contract direction drifts from Outbound.
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(false, 'Service.Document.PreviewPost', 1033), 'messageDirection'), 'Contract direction 1033.');
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(false, 'Service.Document.PreviewPost', 1039), 'messageDirection'), 'Contract direction 1039.');
+    end;
+
     local procedure CheckContract(TypeName: Text; LanguageId: Integer)
     var
         Request: JsonObject;
@@ -43,7 +59,8 @@ codeunit 97759 "Svc Doc Contract Tests ori"
     begin
         Names.Add(TypeName);
         Request.Add('messageTypes', Names);
-        Response := Data.Invoke("Message Type ori"::"Help.Implementation.Get", Request, '', LanguageId, true);
+        // Queued path: Dispatcher.EnqueueAndProcess honours the explicit processing language (story #58 AC06).
+        Response := Data.Invoke("Message Type ori"::"Help.Implementation.Get", Request, '', LanguageId, false);
         Response.WriteTo(Serialized);
         Response.Get('result', Token);
         Token.AsArray().Get(0, Token);

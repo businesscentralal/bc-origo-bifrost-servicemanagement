@@ -27,6 +27,49 @@ codeunit 97745 "Svc Post Contract Tests ori"
     end;
 
     [Test]
+    procedure Scenario_AC01_OrderPreview_Catalogue_Outbound()
+    begin
+        // Story #58 AC01 | Time: none | Risk: a Both direction is refused by the hosted read gate.
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(true, 'Service.Order.PreviewPost', 1033), 'messageDirection'), 'Catalogue direction 1033.');
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(true, 'Service.Order.PreviewPost', 1039), 'messageDirection'), 'Catalogue direction 1039.');
+    end;
+
+    [Test]
+    procedure Scenario_AC02_OrderPreview_Contract_Outbound()
+    begin
+        // Story #58 AC02 | Time: none | Risk: the contract endpoint disagrees with the catalogue.
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(false, 'Service.Order.PreviewPost', 1033), 'messageDirection'), 'Contract direction 1033.');
+        Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(false, 'Service.Order.PreviewPost', 1039), 'messageDirection'), 'Contract direction 1039.');
+    end;
+
+    [Test]
+    procedure Scenario_AC03_OrderPreview_Contract_EffectRead()
+    var
+        Token: JsonToken;
+    begin
+        // Story #58 AC03 | Time: none | Risk: effect drifts from read.
+        Data.HelpRow(false, 'Service.Order.PreviewPost', 1033).Get('effect', Token);
+        Assert.AreEqual('read', Data.TextValue(Token.AsObject(), 'effect'), 'Effect 1033.');
+        Data.HelpRow(false, 'Service.Order.PreviewPost', 1039).Get('effect', Token);
+        Assert.AreEqual('read', Data.TextValue(Token.AsObject(), 'effect'), 'Effect 1039.');
+    end;
+
+    [Test]
+    procedure Scenario_AC15_OrderPreview_Notes_NameDirection()
+    var
+        Token: JsonToken;
+        Notes: Text;
+    begin
+        // Story #58 AC15 | Time: none | Risk: callers are not told about the direction change.
+        Data.HelpRow(false, 'Service.Order.PreviewPost', 1033).Get('notes', Token);
+        Token.WriteTo(Notes);
+        Assert.IsTrue(Notes.Contains('direction Outbound'), 'Notes 1033 name the direction.');
+        Data.HelpRow(false, 'Service.Order.PreviewPost', 1039).Get('notes', Token);
+        Token.WriteTo(Notes);
+        Assert.IsTrue(Notes.Contains('direction Outbound'), 'Notes 1039 name the direction.');
+    end;
+
+    [Test]
     procedure Scenario_AC18_Catalogue_BothLanguages()
     var
         Discovery: Interface "Msg Discovery ori";

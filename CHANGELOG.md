@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### PreviewPost message types are read types (#58)
+
+- Service.Order.PreviewPost direction Both → Outbound (read, Gunnar 07.12.2026, core#1753); callers using the inbound path must use the read path. Service.Document.PreviewPost is already Outbound. Both stay effect read and chargeable; the notes chapter names the change. Tests assert direction and effect in 1033 and 1039. No new objects; no UI changes.
+
 ## 28.0.0.0 - 2026-11-30 (first AppSource release)
 
 ### application requirement 28.0 (#49)

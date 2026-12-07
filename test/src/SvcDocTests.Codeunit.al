@@ -124,6 +124,33 @@ codeunit 97757 "Svc Doc Tests ori"
     end;
 
     [Test]
+    procedure Scenario_AC11_DocPreview_RollsBack()
+    begin
+        // Story #58 AC11/AC12 | Time: WorkDate | Risk: a read-typed credit memo preview commits a posted credit memo.
+        CheckCreditPreview(1033);
+        CheckCreditPreview(1039);
+    end;
+
+    local procedure CheckCreditPreview(LanguageId: Integer)
+    var
+        Header: Record "Service Header";
+        Credit: Record "Service Cr.Memo Header";
+        Response: JsonObject;
+        CustomerNo: Code[20];
+        ResourceNo: Code[20];
+    begin
+        Fixture.Create(CustomerNo, ResourceNo);
+        Fixture.Document(Header, Header."Document Type"::"Credit Memo", CustomerNo, ResourceNo);
+        Commit();
+        Response := InvokeAndCheckLog("Message Type ori"::"Service.Document.PreviewPost", Fixture.Request(Header, 0), '', LanguageId, false);
+        PostData.AssertSuccess(Response);
+        Assert.IsTrue(PostData.BooleanValue(Response, 'rollback'), 'AC11 rollback true.');
+        Credit.SetRange("Pre-Assigned No.", Header."No.");
+        Assert.IsTrue(Credit.IsEmpty(), 'AC12 no posted credit memo.');
+        Fixture.Cleanup();
+    end;
+
+    [Test]
     procedure Scenario_AC02_CreditPostsWithoutPreview()
     var
         Header: Record "Service Header";
