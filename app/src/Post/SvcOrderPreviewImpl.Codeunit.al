@@ -101,10 +101,10 @@ codeunit 10076081 "Svc Order Preview Impl ori" implements "Msg Interface ori", "
         exit(Database::"Service Header");
     end;
 
-    /// <summary>Both: a preview of a write takes the same request.</summary>
+    /// <summary>Outbound: a preview is a read type (effect read); it was listed as Both in 28.0.0.0.</summary>
     procedure GetMessageDirection(): Enum "Msg Direction ori"
     begin
-        exit("Msg Direction ori"::Both);
+        exit("Msg Direction ori"::Outbound);
     end;
 
     /// <summary>Describes the operation in the caller's language.</summary>
@@ -234,7 +234,7 @@ codeunit 10076081 "Svc Order Preview Impl ori" implements "Msg Interface ori", "
     /// <summary>Explains the preview boundary.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'The type is listed only for callers holding BIFROST SvcPost ori but runs no posting gate itself. In a preview Business Central writes the placeholder *** as every Document No. Under Omit Commit the preview is refused because it needs its own transaction.';
+        Notes := 'The type is listed only for callers holding BIFROST SvcPost ori but runs no posting gate itself. In a preview Business Central writes the placeholder *** as every Document No. Under Omit Commit the preview is refused because it needs its own transaction. A read type (direction Outbound) since this version; 28.0.0.0 listed it as Both, so send it through the read path.';
         exit(true);
     end;
 

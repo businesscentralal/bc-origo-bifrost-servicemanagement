@@ -107,6 +107,26 @@ codeunit 97704 "Svc Test Data ori"
         Header.Delete(true);
     end;
 
+    /// <summary>Returns result[0] of Help.MessageTypes.Get (subject = type name) or Help.Implementation.Get ({"messageTypes":[name]}) through the queued path in the given language.</summary>
+    procedure HelpRow(Catalogue: Boolean; TypeName: Text; LanguageId: Integer): JsonObject
+    var
+        Request: JsonObject;
+        Names: JsonArray;
+        Response: JsonObject;
+        Token: JsonToken;
+    begin
+        if Catalogue then
+            Response := Invoke("Message Type ori"::"Help.MessageTypes.Get", Request, TypeName, LanguageId, false)
+        else begin
+            Names.Add(TypeName);
+            Request.Add('messageTypes', Names);
+            Response := Invoke("Message Type ori"::"Help.Implementation.Get", Request, '', LanguageId, false);
+        end;
+        Response.Get('result', Token);
+        Token.AsArray().Get(0, Token);
+        exit(Token.AsObject());
+    end;
+
     /// <summary>Invokes a message through the public dispatcher with explicit language, subject and transaction mode.</summary>
     procedure Invoke(MessageType: Enum "Message Type ori"; Request: JsonObject; Subject: Text; LanguageId: Integer; OmitCommit: Boolean): JsonObject
     var
