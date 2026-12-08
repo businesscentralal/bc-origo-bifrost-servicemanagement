@@ -13,6 +13,8 @@ permissionsetextension 10076038 "BIFROST SvcRead ori" extends "BIFROST Read ori"
 {
     Permissions =
         codeunit "Svc Registration ori" = X,
+        codeunit "Svc App Status Subs ori" = X,
+        codeunit "Svc App Status ori" = X,
         codeunit "Svc Fault Resol Suggest ori" = X,
         codeunit "Svc Write Check ori" = X,
         codeunit "Svc Resource Suggest Impl ori" = X,

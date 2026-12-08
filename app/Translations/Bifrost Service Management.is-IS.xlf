@@ -309,6 +309,72 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu þjónustupöntunina eða þjónustuvörulínuna sem er lokið og reyndu aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Allocation Proc ori - NamedType FinishedNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 3183922786" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Service Mgt. Setup, fill in Service Contract Nos., Contract Invoice Nos. and Contract Credit Memo Nos.</source>
+          <target>Fylltu út Service Contract Nos., Contract Invoice Nos. og Contract Credit Memo Nos. í Service Mgt. Setup.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fylltu út Service Contract Nos., Contract Invoice Nos. og Contract Credit Memo Nos. í Service Mgt. Setup.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType ContractActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 3226271457" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service contract number series</source>
+          <target>Númeraraðir þjónustusamninga</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númeraraðir þjónustusamninga</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType ContractNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 531872333" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Service Mgt. Setup, fill in Service Order Nos., Service Quote Nos., Service Invoice Nos. and Service Credit Memo Nos.</source>
+          <target>Fylltu út Service Order Nos., Service Quote Nos., Service Invoice Nos. og Service Credit Memo Nos. í Service Mgt. Setup.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fylltu út Service Order Nos., Service Quote Nos., Service Invoice Nos. og Service Credit Memo Nos. í Service Mgt. Setup.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType DocumentActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 2946903086" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service document number series</source>
+          <target>Númeraraðir þjónustuskjala</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númeraraðir þjónustuskjala</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType DocumentNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 3361429754" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service.FaultResolution.Suggest needs a Fault Reporting Level other than None in Service Mgt. Setup.</source>
+          <target>Service.FaultResolution.Suggest þarf annað Fault Reporting Level en None í Service Mgt. Setup.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Service.FaultResolution.Suggest þarf annað Fault Reporting Level en None í Service Mgt. Setup.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType FaultLevelNoteLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 2464185992" size-unit="char" translate="yes" xml:space="preserve">
+          <source>In Service Mgt. Setup, fill in Posted Service Shipment Nos., Posted Service Invoice Nos. and Posted Serv. Credit Memo Nos.</source>
+          <target>Fylltu út Posted Service Shipment Nos., Posted Service Invoice Nos. og Posted Serv. Credit Memo Nos. í Service Mgt. Setup.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Fylltu út Posted Service Shipment Nos., Posted Service Invoice Nos. og Posted Serv. Credit Memo Nos. í Service Mgt. Setup.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType PostingActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 1954975127" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted service document number series</source>
+          <target>Númeraraðir bókaðra þjónustuskjala</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Númeraraðir bókaðra þjónustuskjala</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType PostingNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 2724813753" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Find the best resource for a service item line with Service.Resource.Suggest.</source>
+          <target>Finndu besta forðann fyrir línu þjónustuhlutar með Service.Resource.Suggest.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Finndu besta forðann fyrir línu þjónustuhlutar með Service.Resource.Suggest.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType ReadyActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 1741617693" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Service Mgt. Setup and fill in the Numbering tab.</source>
+          <target>Opnaðu Service Mgt. Setup og fylltu út flipann Numbering.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu Service Mgt. Setup og fylltu út flipann Numbering.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType SetupActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 2223675934" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service Mgt. Setup</source>
+          <target>Uppsetning þjónustukerfis</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppsetning þjónustukerfis</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType SetupNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 691952617 - NamedType 1183083465" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The message types that change service documents need the Bifrost Service Management permission set; read-only users can run the read types.</source>
+          <target>Skilaboðagerðir sem breyta þjónustuskjölum þurfa heimildasettið Bifröst - þjónustustjórnun; notendur með lesaðgang geta keyrt lestrargerðirnar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skilaboðagerðir sem breyta þjónustuskjölum þurfa heimildasettið Bifröst - þjónustustjórnun; notendur með lesaðgang geta keyrt lestrargerðirnar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType WriteNoteLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3694755481 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Undoes the consumption on posted service shipment lines that were not invoiced: posts correcting entries and puts the consumed quantity back on the service order. Commits and cannot be undone.</source>
           <target>Afturkallar notkun á bókuðum þjónustuafhendingarlínum sem hafa ekki verið reikningsfærðar: bókar leiðréttingarfærslur og setur notaða magnið aftur á þjónustupöntunina. Framkvæmir Commit og ekki er hægt að afturkalla.</target>

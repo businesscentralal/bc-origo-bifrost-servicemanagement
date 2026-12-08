@@ -17,6 +17,8 @@ permissionset 10076036 "BIFROST Svc ori"
 
     Permissions =
         codeunit "Svc Registration ori" = X,
+        codeunit "Svc App Status Subs ori" = X,
+        codeunit "Svc App Status ori" = X,
         codeunit "Svc Contract Parts ori" = X,
         codeunit "Svc Document Lookup ori" = X,
         codeunit "Svc Order Release Impl ori" = X,

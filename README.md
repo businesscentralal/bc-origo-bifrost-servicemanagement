@@ -41,7 +41,7 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 
 | App | ID | Publisher | Version |
 | --- | --- | --- | --- |
-| Bifrost Foundation | `7505e808-6e52-4b96-a328-82573391297a` | Origo | 28.0.11.669 |
+| Bifrost Foundation | `7505e808-6e52-4b96-a328-82573391297a` | Origo | 28.0.22.0 |
 | Base Application | | Microsoft | 28.0.0.0 (application floor) |
 
 ---
@@ -54,6 +54,10 @@ site repository and is published at <https://docs.bifrost.origo.is>.
 | `test/` | Test app (`Bifrost Service Management - Tests`) |
 | `tools/` | Pipeline guard scripts |
 | `.AL-Go/`, `.github/`, `.alpaca/` | AL-Go for GitHub / COSMO Alpaca pipeline configuration |
+
+## Setup status in Help.Apps.Get (#59)
+
+Bifrost Service Management reports its own setup state to `Help.Apps.Get` (Foundation 28.0.22 `OnGetAppStatus`). It is ready when Service Mgt. Setup exists and its document, posted document and contract number series are filled in; each step links page 5919 Service Mgt. Setup, and a ready app points callers to `Service.Resource.Suggest`.
 
 ## Service.Order.AdjustPrice (#29)
 
@@ -443,7 +447,10 @@ Callers need the Bifröst full/write role plus native service contract/document 
 | 10076168 | codeunit | Svc Contr Jobs ori |
 | 10076169 | codeunit | Svc Contr Job Events ori |
 | 10076170 | codeunit | Svc Contr Job Help ori |
+| 10076175 | codeunit | Svc App Status Subs ori |
+| 10076176 | codeunit | Svc App Status ori |
 | 97793 | permissionset (test) | Svc Jobs Tst ori |
 | 97794 | permissionset (test) | Svc BC29 Gap Tst ori |
+| 97796 | codeunit (test) | Svc App Status Tests ori |
 
 The periodic-job role tests include native `Service Documents - Edit` through the test-only permission set, in addition to native contract editing. This supplies the interaction-log insertion rights used by standard service document creation; it does not grant the Bifröst posting token.
