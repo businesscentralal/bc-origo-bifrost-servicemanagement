@@ -482,7 +482,14 @@ Callers need the Bifröst full/write role plus native service contract/document 
 | 10076168 | codeunit | Svc Contr Jobs ori |
 | 10076169 | codeunit | Svc Contr Job Events ori |
 | 10076170 | codeunit | Svc Contr Job Help ori |
+| 10076175 | codeunit | Svc App Status Subs ori |
+| 10076176 | codeunit | Svc App Status ori |
 | 97793 | permissionset (test) | Svc Jobs Tst ori |
 | 97794 | permissionset (test) | Svc BC29 Gap Tst ori |
+| 97796 | codeunit (test) | Svc App Status Tests ori |
 
 The periodic-job role tests include native `Service Documents - Edit` through the test-only permission set, in addition to native contract editing. This supplies the interaction-log insertion rights used by standard service document creation; it does not grant the Bifröst posting token.
+
+## Help.Apps.Get setup status (#59)
+
+`Svc App Status Subs ori` (10076175) answers Foundation 28.0.22 `Help Apps Events ori.OnGetAppStatus` only for this app (ModuleInfo id) and `Svc App Status ori` (10076176) fills the builder read-only from Service Mgt. Setup: steps SERVICESETUP, DOCUMENTNOS, POSTINGNOS, CONTRACTNOS (page 5919), ready next type `Service.Resource.Suggest`, notes only in the detail. Tests 97796 go through the Dispatcher in 1033 and 1039.

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Foundation 28.0.22 floor and Help.Apps.Get setup status (#59)
+
+- Requires Bifrost Foundation 28.0.22.0 (was 28.0.16.1) in the app and the test app. BC application, platform and runtime unchanged. The CI probe already uses release 28.0.22 (#62).
+- Bifrost Service Management now reports its own setup state to `Help.Apps.Get` through Foundation's `OnGetAppStatus` event (`statusSource` = `app`). It reads Service Mgt. Setup only (no writes, no external calls, no licence state). Steps: `SERVICESETUP`, `DOCUMENTNOS`, `POSTINGNOS`, `CONTRACTNOS`, each linking page 5919 Service Mgt. Setup; ready points to `Service.Resource.Suggest`. The detail adds a permission note, and a Fault Reporting Level note when it is None. English and Icelandic texts.
+- New objects: codeunits 10076175 `Svc App Status Subs ori` and 10076176 `Svc App Status ori` (granted in `BIFROST Svc ori` and `BIFROST SvcRead ori`); test codeunit 97796 `Svc App Status Tests ori`. No UI changes.
+
 ### PreviewPost message types are read types (#58)
 
 - Service.Order.PreviewPost direction Both → Outbound (read, Gunnar 07.12.2026, core#1753); callers using the inbound path must use the read path. Service.Document.PreviewPost is already Outbound. Both stay effect read and chargeable; the notes chapter names the change. Tests assert direction and effect in 1033 and 1039. No new objects; no UI changes.
