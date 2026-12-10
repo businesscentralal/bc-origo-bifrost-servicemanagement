@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Bound the Alpaca readiness wait (#69, port of iceland#394)
+
+- CI tooling only: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started. A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise the wait fails with a clear message after 10 minutes on Test (5 with no new log line) and 20 minutes on Default (10 with no new log line). Adds the fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1`, registered in `.AL-Go/settings.json`, with tests in `tools/Test-SharedAlpacaContainer.ps1` and `tools/Test-BifrostPipeline.ps1`. No AL, message type, page or docs change; no new object IDs.
+
 ### Foundation 28.0.22 floor and Help.Apps.Get setup status (#59)
 
 - Requires Bifrost Foundation 28.0.22.0 (was 28.0.16.1) in the app and the test app. BC application, platform and runtime unchanged. The CI probe already uses release 28.0.22 (#62).
