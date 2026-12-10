@@ -56,7 +56,7 @@
     "tools/SharedAlpacaContainer.ps1",
     "tools/Test-SharedAlpacaContainer.ps1"
   ],
-  "repoVersion": "28.0.1",
+  "repoVersion": "28.0.2",
   "deliverToAppSource": {
     "mainAppFolder": "app",
     "branches": [

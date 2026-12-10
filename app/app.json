@@ -2,7 +2,7 @@
   "id": "f74e6852-7965-4c14-afb7-1102e080cda7",
   "name": "Bifrost Service Management",
   "publisher": "Origo",
-  "version": "28.0.1.0",
+  "version": "28.0.2.0",
   "brief": "Bifrost Service Management - message types for service management",
   "description": "Bifröst message types for the Service Management area of Business Central (service orders, service items, service contracts, service quotes), so an agent can operate it end to end.",
   "url": "https://www.origo.is/",
