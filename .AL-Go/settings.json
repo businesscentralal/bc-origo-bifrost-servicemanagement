@@ -57,7 +57,7 @@
     "tools/Test-SharedAlpacaContainer.ps1",
     "tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1"
   ],
-  "repoVersion": "28.0.1",
+  "repoVersion": "28.0.2",
   "deliverToAppSource": {
     "mainAppFolder": "app",
     "branches": [
