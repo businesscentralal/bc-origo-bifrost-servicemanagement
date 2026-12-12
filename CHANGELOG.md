@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Runtime Package skips unsupported BC majors (#71, core#1832)
+
+- CI tooling only: `.github/workflows/RuntimePackage.yaml` is synced byte-for-byte from core `main` at `19d3bfc1c7e25133bdf12ae57bc8cb47ff76cf4b`. A matrix major below `app.json` `application` is a skip with a step-summary line instead of a failed job. The workflow file itself is applied by the gated host push (CI-config flow). No AL, object, page or translation changes.
+
 ### Bound the Alpaca readiness wait (#69, port of iceland#394)
 
 - CI tooling only: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started. A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise the wait fails with a clear message after 10 minutes on Test (5 with no new log line) and 20 minutes on Default (10 with no new log line). Adds the fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1`, registered in `.AL-Go/settings.json`, with tests in `tools/Test-SharedAlpacaContainer.ps1` and `tools/Test-BifrostPipeline.ps1`. No AL, message type, page or docs change; no new object IDs.
