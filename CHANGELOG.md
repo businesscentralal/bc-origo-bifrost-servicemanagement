@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Message-type naming guard in Source Guards (#8)
+
+- CI tooling only: Source Guards now runs `tools/Test-MessageTypeNames.ps1 -SelfTest`, then scans `app/` for message-type names with exactly three parts. The workflow file itself is applied by the gated host push (CI-config flow). No AL, object, page or translation changes; no new object IDs.
+
 ### Runtime Package skips unsupported BC majors (#71, core#1832)
 
 - CI tooling only: `.github/workflows/RuntimePackage.yaml` is synced byte-for-byte from core `main` at `19d3bfc1c7e25133bdf12ae57bc8cb47ff76cf4b`. A matrix major below `app.json` `application` is a skip with a step-summary line instead of a failed job. The workflow file itself is applied by the gated host push (CI-config flow). No AL, object, page or translation changes.
