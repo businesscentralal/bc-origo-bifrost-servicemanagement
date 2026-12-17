@@ -4,7 +4,7 @@
 
 ### Message-type naming guard in Source Guards (#8)
 
-- CI tooling only: Source Guards now runs `tools/Test-MessageTypeNames.ps1 -SelfTest`, then scans `app/` for message-type names with exactly three parts. The workflow file itself is applied by the gated host push (CI-config flow). No AL, object, page or translation changes; no new object IDs.
+- CI tooling only: Source Guards now runs `tools/Test-MessageTypeNames.ps1 -SelfTest`, then scans `app/` for message-type names with exactly three parts. A scratch-PR probe (#75, closed unmerged) confirmed that the scan exits 1 and names a two-part and a four-part name with file and line. No AL, object, page or translation changes; no new object IDs.
 
 ### Runtime Package skips unsupported BC majors (#71, core#1832)
 
