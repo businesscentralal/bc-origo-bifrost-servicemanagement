@@ -45,6 +45,20 @@ jobs:
         run: ./tools/Test-ValidatedTableView.ps1
 
 
+  MessageTypeNames:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: The guard checks itself
+        shell: pwsh
+        run: ./tools/Test-MessageTypeNames.ps1 -SelfTest
+
+      - name: Every message type name in the app has exactly three parts
+        shell: pwsh
+        run: ./tools/Test-MessageTypeNames.ps1
+
   NoObsolete:
     runs-on: ubuntu-latest
     steps:
