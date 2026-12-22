@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Register Http Required as false (#76)
+
+- `Svc Registration ori` calls the five-parameter `AddApp` with `HttpRequired` = false. A search of `app/` found no own `HttpClient` use, so the app does not need Allow HttpClient Requests. Foundation licensing calls do not count. There is no `InitializeEvaluationSandboxHttpForApp` call to remove.
+- Requires Bifrost Foundation 28.0.26.0 (was 28.0.22.0) in the app and the test app. The CI probe in `.AL-Go/settings.json` moves from release 28.0.22 to release 28.0.26 (source and `release_status` unchanged). App version stays 28.0.2.0. No new objects. No docs impact: help does not name the HTTP step.
+
 ### Message-type naming guard in Source Guards (#8)
 
 - CI tooling only: Source Guards now runs `tools/Test-MessageTypeNames.ps1 -SelfTest`, then scans `app/` for message-type names with exactly three parts. A scratch-PR probe (#75, closed unmerged) confirmed that the scan exits 1 and names a two-part and a four-part name with file and line. No AL, object, page or translation changes; no new object IDs.

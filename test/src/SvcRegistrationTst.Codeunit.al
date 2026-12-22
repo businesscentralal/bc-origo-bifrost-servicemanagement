@@ -40,6 +40,43 @@ codeunit 97702 "Svc Registration Tst ori"
         Assert.IsTrue(TempApps.Get(AppUnderTestId), 'Bifrost Service Management should register itself with the Bifrost application registry.');
         Assert.AreEqual(AppNameTok, TempApps."App Name", 'The registry should carry the app display name.');
         Assert.AreEqual(0, TempApps."Setup Page Id", 'This app has no setup page of its own.');
+        Assert.IsFalse(TempApps."Http Required", 'This app makes no outbound HttpClient call, so Http Required is false.');
+    end;
+
+    [Test]
+    procedure GetApps_HttpRequiredFalse_In1033And1039()
+    var
+        TempApps: Record "Registered App ori" temporary;
+        AppRegistry: Codeunit "App Registry ori";
+        InitialLanguage: Integer;
+        Found1033: Boolean;
+        Found1039: Boolean;
+        HttpRequired1033: Boolean;
+        HttpRequired1039: Boolean;
+    begin
+        // [SCENARIO] #76 AC2 and AC3. Http Required is a Boolean and does not depend on language.
+        // Foundation's wizard "Not needed" label is not a public procedure, so the registry row is the check.
+        Initialize();
+        InitialLanguage := GlobalLanguage();
+
+        GlobalLanguage(1033);
+        AppRegistry.GetApps(TempApps);
+        Found1033 := TempApps.Get(AppUnderTestId);
+        if Found1033 then
+            HttpRequired1033 := TempApps."Http Required";
+
+        GlobalLanguage(1039);
+        AppRegistry.GetApps(TempApps);
+        Found1039 := TempApps.Get(AppUnderTestId);
+        if Found1039 then
+            HttpRequired1039 := TempApps."Http Required";
+
+        GlobalLanguage(InitialLanguage);
+
+        Assert.IsTrue(Found1033, 'Bifrost Service Management should be registered when the language is English.');
+        Assert.IsFalse(HttpRequired1033, 'Http Required should be false in 1033.');
+        Assert.IsTrue(Found1039, 'Bifrost Service Management should be registered when the language is Icelandic.');
+        Assert.IsFalse(HttpRequired1039, 'Http Required should be false in 1039.');
     end;
 
     [Test]
@@ -48,6 +85,7 @@ codeunit 97702 "Svc Registration Tst ori"
         TempApps: Record "Registered App ori" temporary;
         AppRegistry: Codeunit "App Registry ori";
         Found: Boolean;
+        HttpRequired: Boolean;
     begin
         // [GIVEN] The module id of the app under test and a session that holds only the licence administrator role
         Initialize();
@@ -57,10 +95,13 @@ codeunit 97702 "Svc Registration Tst ori"
         // [WHEN] Foundation builds the registry, as it does when Bifrost Setup opens
         AppRegistry.GetApps(TempApps);
         Found := TempApps.Get(AppUnderTestId);
+        if Found then
+            HttpRequired := TempApps."Http Required";
         LowerPermissions.SetOutsideO365Scope();
 
         // [THEN] The registration subscriber ran without a permission error and the app is listed
         Assert.IsTrue(Found, 'Bifrost Service Management should register itself under the licence administrator role.');
+        Assert.IsFalse(HttpRequired, 'Http Required should be false under the licence administrator role.');
     end;
 
     /// <summary>
