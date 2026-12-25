@@ -5,7 +5,7 @@
 ### Register Http Required as false (#76)
 
 - `Svc Registration ori` calls the five-parameter `AddApp` with `HttpRequired` = false. A search of `app/` found no own `HttpClient` use, so the app does not need Allow HttpClient Requests. Foundation licensing calls do not count. There is no `InitializeEvaluationSandboxHttpForApp` call to remove.
-- Requires Bifrost Foundation 28.0.26.0 (was 28.0.22.0) in the app and the test app. The CI probe in `.AL-Go/settings.json` moves from release 28.0.22 to release 28.0.26 (source and `release_status` unchanged). App version stays 28.0.2.0. No new objects. No docs impact: help does not name the HTTP step.
+- Requires Bifrost Foundation 28.0.26.0 (was 28.0.22.0) in the app and the test app. The CI probe in `.AL-Go/settings.json` moves from release 28.0.22 to the latest build of core `main` (`release_status` `latestBuild`; it goes back to the published 28.0.26 before this app's own release, core#1880). App version stays 28.0.2.0. No new objects. No docs impact: help does not name the HTTP step.
 
 ### Message-type naming guard in Source Guards (#8)
 
