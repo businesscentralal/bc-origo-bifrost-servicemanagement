@@ -47,9 +47,9 @@ Read it there before designing message types.
 
 ## Setup Notifications
 Setup notifications live **only** on Bifröst Foundation's `Setup ori` page. This app never raises a `Notification` of its own.
-It makes itself known to Foundation by subscribing to `App Registry ori.OnRegisterApps` and calling `AddApp` with this
-app's module id, its display name and its setup page id (`0` while the app has no setup page). Follow
-`app/src/Common/SubRegistration.Codeunit.al` in Bifrost Subscription Billing.
+It makes itself known to Foundation by subscribing to `App Registry ori.OnRegisterApps` and calling the five-parameter
+`AddApp` with this app's module id, its display name, setup page id `0` and `HttpRequired` = false (no own outbound
+`HttpClient` call). Follow `app/src/Common/SubRegistration.Codeunit.al` in Bifrost Subscription Billing.
 
 ## Target BC Version
 28.0 (application 28.0.0.0, platform 28.0.0.0, runtime 17.0)
@@ -62,7 +62,7 @@ Default branch: main
 
 ## Dependencies
 - Base Application (application floor 28.0.0.0)
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.11.669, same floor as Bifrost Subscription Billing)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.26.0)
 
 ## Naming Rules
 - Every object carries the `ori` suffix (AppSource mandatory affix), max 30 characters.

@@ -23,7 +23,7 @@ codeunit 97711 "Svc Fixture Tests ori"
         TestLine.SetRange("Test Suite", 'SERVICEMGT');
         TestLine.SetRange("Line Type", TestLine."Line Type"::Function);
         TestLine.SetRange("Test Codeunit", Codeunit::"Svc Registration Tst ori");
-        Assert.AreEqual(2, TestLine.Count(), 'Installed suite must select both registration tests.');
+        Assert.AreEqual(3, TestLine.Count(), 'Installed suite must select all three registration tests.');
         TestLine.SetRange("Test Codeunit", Codeunit::"Svc Fixture Tests ori");
         Assert.AreEqual(4, TestLine.Count(), 'Installed suite must include every fixture test, including this suite check.');
     end;
