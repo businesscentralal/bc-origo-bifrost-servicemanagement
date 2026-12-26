@@ -30,9 +30,10 @@ codeunit 10076086 "Svc Post Contract ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::InvalidParameterFormat, 'ship, consume or invoice is not a JSON boolean (null, a string or a number).', 'Send true or false, or leave the key out.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'There is nothing to post, or the service invoice posting policy of the user does not allow the combination.', 'Set Qty. to Ship, Qty. to Consume or Qty. to Invoice on the lines with Data.Records.Set; ask an administrator to check User Setup.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the posting (missing posting setup, closed period, blocked customer, item tracking); its text is returned and nothing was posted.', 'Correct the Business Central error and retry.'));
-        if Preview then
-            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Preview needs its own transaction and cannot run under Omit Commit.', 'Run the preview without Omit Commit.'))
-        else begin
+        if Preview then begin
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'Preview needs its own transaction and cannot run under Omit Commit.', 'Run the preview without Omit Commit.'));
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::NothingToPreview, 'The lines hold a quantity, but the preview produced no entries or Business Central found nothing to post, for example ship with consume while Qty. to Consume is zero on every line.', 'Set Qty. to Ship, Qty. to Consume or Qty. to Invoice on the lines with Data.Records.Set, or send ship without consume to ship only.'));
+        end else begin
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'Posting denied: the caller lacks the BIFROST SvcPost ori permission set.', 'Ask an administrator to assign BIFROST SvcPost ori.'));
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'expectedCount (1) was not sent.', 'Send expectedCount 1.'));
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationMismatch, 'expectedCount differs from the one order selected.', 'Send expectedCount 1.'));

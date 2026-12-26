@@ -2,6 +2,7 @@ namespace Origo.Bifrost.ServiceManagement.Test;
 
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Service.Document;
+using Microsoft.Service.Ledger;
 using Microsoft.Service.Setup;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
@@ -95,6 +96,80 @@ codeunit 97741 "Svc Order Preview Tests ori"
         Commit();
         Response := Data.Invoke("Message Type ori"::"Service.Order.PreviewPost", PostData.Build(Header."No.", 'true', '', 'true', 0), '', 1033, true);
         Data.AssertRefusal(Response, 'PreconditionFailed');
+    end;
+
+    [Test]
+    procedure Scenario_81_ShipConsume_NoConsumeQuantity_NothingToPreview_AndPostPostsNothing()
+    begin
+        // Story #81 AC2, AC3 | Time: none | Risk: the preview says nothing would be posted while Post ships the order.
+        CheckNothingPosted(1, 'true', 'NothingToPreview', 'BusinessCentralError', 1033);
+        CheckNothingPosted(1, 'true', 'NothingToPreview', 'BusinessCentralError', 1039);
+    end;
+
+    [Test]
+    procedure Scenario_81_AllQuantitiesZero_PreconditionFailed()
+    begin
+        // Story #81 AC2, #7 AC06 | Time: none | Risk: the quantity pre-check is relabelled as a preview outcome.
+        CheckNothingPosted(0, 'true', 'PreconditionFailed', 'PreconditionFailed', 1033);
+        CheckNothingPosted(0, '', 'PreconditionFailed', 'PreconditionFailed', 1039);
+    end;
+
+    [Test]
+    procedure Scenario_81_ShipOnly_SameQuantities_PreviewMatchesPost()
+    var
+        Header: Record "Service Header";
+        Counts: Dictionary of [Integer, Integer];
+        Preview: JsonObject;
+    begin
+        // Story #81 AC2, AC3 | Time: none | Risk: a productive order is forced to answer NothingToPreview.
+        PostData.CreateOrder(Header);
+        PostData.SetQuantities(Header, 1, 0, 0);
+        Preview := PostData.Preview(Header."No.", 'true', '', '', 1033);
+        PostData.AssertSuccess(Preview);
+        Assert.IsTrue(PostData.IntegerValue(Preview, 'entryCount') > 0, 'Shipping creates entries.');
+        Assert.AreEqual(0, PostData.PostedShipments(Header."No."), 'The preview leaves no shipment.');
+        CaptureTableCounts(Preview, Counts);
+        PostData.AssertSuccess(PostData.Post(Header."No.", 'true', '', '', 1, 1033));
+        Assert.AreEqual(1, PostData.PostedShipments(Header."No."), 'Post creates the shipment.');
+        ComparePostedCounts(Preview, Counts);
+    end;
+
+    local procedure CheckNothingPosted(QtyToShip: Decimal; Consume: Text; PreviewCode: Text; PostCode: Text; LanguageId: Integer)
+    var
+        Header: Record "Service Header";
+        Response: JsonObject;
+        Before: Text;
+    begin
+        PostData.CreateOrder(Header);
+        PostData.SetQuantities(Header, QtyToShip, 0, 0);
+        Before := PostingState(Header);
+        Response := PostData.Preview(Header."No.", 'true', Consume, '', LanguageId);
+        Data.AssertRefusal(Response, PreviewCode);
+        Assert.AreEqual(Before, PostingState(Header), 'The preview changes nothing.');
+        Response := PostData.Post(Header."No.", 'true', Consume, '', 1, LanguageId);
+        Assert.AreEqual('Error', Data.TextValue(Response, 'status'), 'Post agrees that there is nothing to post.');
+        Assert.AreEqual(PostCode, Data.TextValue(Response, 'code'), 'Post code.');
+        Assert.AreEqual(Before, PostingState(Header), 'Post creates no document, entry or number either.');
+    end;
+
+    /// <summary>Serializes the posted documents, service ledger size, next posting numbers and line quantities of the order.</summary>
+    local procedure PostingState(Header: Record "Service Header") State: Text
+    var
+        Line: Record "Service Line";
+        LedgerEntry: Record "Service Ledger Entry";
+        Setup: Record "Service Mgt. Setup";
+        NoSeries: Codeunit "No. Series";
+    begin
+        Setup.Get();
+        State := Format(PostData.PostedShipments(Header."No.")) + '|' + Format(PostData.PostedInvoices(Header."No.")) + '|' + Format(LedgerEntry.Count())
+            + '|' + NoSeries.PeekNextNo(Setup."Posted Service Shipment Nos.", Header."Posting Date")
+            + '|' + NoSeries.PeekNextNo(Setup."Posted Service Invoice Nos.", Header."Posting Date");
+        Line.SetRange("Document Type", Header."Document Type");
+        Line.SetRange("Document No.", Header."No.");
+        Line.FindSet();
+        repeat
+            State += '|' + Format(Line."Qty. to Ship", 0, 9) + ',' + Format(Line."Qty. to Consume", 0, 9) + ',' + Format(Line."Quantity Shipped", 0, 9) + ',' + Format(Line."Quantity Consumed", 0, 9);
+        until Line.Next() = 0;
     end;
 
     [Test]

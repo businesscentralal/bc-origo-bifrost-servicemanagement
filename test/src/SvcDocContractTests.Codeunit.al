@@ -45,6 +45,21 @@ codeunit 97759 "Svc Doc Contract Tests ori"
         Assert.AreEqual('Outbound', Data.TextValue(Data.HelpRow(false, 'Service.Document.PreviewPost', 1039), 'messageDirection'), 'Contract direction 1039.');
     end;
 
+    [Test]
+    procedure Scenario_81_DocPreview_Errors_NothingToPreview()
+    begin
+        // Story #81 clarification 4 | Time: none | Risk: the preview answers a code its errors chapter omits. Help stays English at 1039.
+        CheckNothingToPreview(1033);
+        CheckNothingToPreview(1039);
+    end;
+
+    local procedure CheckNothingToPreview(LanguageId: Integer)
+    begin
+        Assert.AreEqual(1, Data.HelpErrorCount('Service.Document.PreviewPost', 'NothingToPreview', 'produced no entries', LanguageId), 'The preview documents the code at ' + Format(LanguageId));
+        Assert.AreEqual(0, Data.HelpErrorCount('Service.Document.Post', 'NothingToPreview', '', LanguageId), 'Post does not list it at ' + Format(LanguageId));
+        Assert.AreEqual(0, Data.HelpErrorCount('Service.Invoice.GetShipmentLines', 'NothingToPreview', '', LanguageId), 'Shipment collection does not list it at ' + Format(LanguageId));
+    end;
+
     local procedure CheckContract(TypeName: Text; LanguageId: Integer)
     var
         Request: JsonObject;
