@@ -70,6 +70,26 @@ codeunit 97745 "Svc Post Contract Tests ori"
     end;
 
     [Test]
+    procedure Scenario_81_AC1_OrderPreview_Errors_NothingToPost()
+    var
+        LanguageId: Integer;
+    begin
+        // Story #81 AC1 | Time: none | Risk: a caller handling the documented codes misses NothingToPreview. Help stays English at 1039.
+        foreach LanguageId in LanguageIds() do begin
+            Assert.AreEqual(1, Data.HelpErrorCount('Service.Order.PreviewPost', 'NothingToPreview', 'Qty. to Consume is zero on every line', LanguageId), 'NothingToPreview is documented once at ' + Format(LanguageId));
+            Assert.AreEqual(1, Data.HelpErrorCount('Service.Order.PreviewPost', 'PreconditionFailed', 'There is nothing to post', LanguageId), 'The quantity pre-check stays documented at ' + Format(LanguageId));
+            Assert.AreEqual(1, Data.HelpErrorCount('Service.Order.PreviewPost', 'PreconditionFailed', 'Omit Commit', LanguageId), 'The Omit Commit refusal stays documented at ' + Format(LanguageId));
+            Assert.AreEqual(0, Data.HelpErrorCount('Service.Order.Post', 'NothingToPreview', '', LanguageId), 'Post never answers a preview code at ' + Format(LanguageId));
+        end;
+    end;
+
+    local procedure LanguageIds() Result: List of [Integer]
+    begin
+        Result.Add(1033);
+        Result.Add(1039);
+    end;
+
+    [Test]
     procedure Scenario_AC18_Catalogue_BothLanguages()
     var
         Discovery: Interface "Msg Discovery ori";

@@ -127,6 +127,22 @@ codeunit 97704 "Svc Test Data ori"
         exit(Token.AsObject());
     end;
 
+    /// <summary>Counts the entries of the errors help chapter that carry the code and whose cause contains the text.</summary>
+    procedure HelpErrorCount(TypeName: Text; Code: Text; CauseText: Text; LanguageId: Integer) Result: Integer
+    var
+        Errors: JsonToken;
+        Entry: JsonToken;
+        Serialized: Text;
+    begin
+        Assert.IsTrue(HelpRow(false, TypeName, LanguageId).Get('errors', Errors), 'Missing errors chapter: ' + TypeName);
+        foreach Entry in Errors.AsArray() do
+            if TextValue(Entry.AsObject(), 'code') = Code then begin
+                Entry.WriteTo(Serialized);
+                if (CauseText = '') or Serialized.Contains(CauseText) then
+                    Result += 1;
+            end;
+    end;
+
     /// <summary>Invokes a message through the public dispatcher with explicit language, subject and transaction mode.</summary>
     procedure Invoke(MessageType: Enum "Message Type ori"; Request: JsonObject; Subject: Text; LanguageId: Integer; OmitCommit: Boolean): JsonObject
     var

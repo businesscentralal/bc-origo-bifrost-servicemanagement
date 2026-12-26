@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### PreviewPost help lists NothingToPreview (#81)
+
+- The errors chapter of `Service.Order.PreviewPost` and `Service.Document.PreviewPost` now lists `NothingToPreview`, which both could already answer. For orders it names the reported case: `ship` with `consume` while `Qty. to Consume` is zero on every line. `Service.Order.Post` refuses the same request and posts nothing, so preview and posting agree. `PreconditionFailed` stays the answer when the lines hold no quantity for the chosen options.
+- Help text and tests only: no change in answers, texts, objects or translations; no new object IDs.
+
 ### Register Http Required as false (#76)
 
 - `Svc Registration ori` calls the five-parameter `AddApp` with `HttpRequired` = false. A search of `app/` found no own `HttpClient` use, so the app does not need Allow HttpClient Requests. Foundation licensing calls do not count. There is no `InitializeEvaluationSandboxHttpForApp` call to remove.
