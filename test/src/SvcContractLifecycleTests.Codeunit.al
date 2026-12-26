@@ -2,6 +2,7 @@ namespace Origo.Bifrost.ServiceManagement.Test;
 
 using Microsoft.Service.Contract;
 using Microsoft.Service.Document;
+using Microsoft.Service.Ledger;
 using Origo.Bifrost;
 using System.TestLibraries.Utilities;
 
@@ -209,6 +210,96 @@ codeunit 97775 "Svc Contract Lifecycle Tst ori"
         Existing.Get(Existing."Contract Type", Existing."Contract No.");
         Assert.AreEqual(Existing.Status::" ", Existing.Status, 'Existing contract unchanged.');
         Fixture.Cleanup();
+    end;
+
+    [Test]
+    procedure Scenario_79_AC2_RepeatedSignOnLockedContractChangesNothing()
+    var
+        Header: Record "Service Contract Header";
+        Request: JsonObject;
+        Response: JsonObject;
+        CountsBefore: Text;
+    begin
+        // Story #79 AC2 | Risk: a repeated Sign files, posts or invoices the contract again.
+        CreateSignedContract(Header);
+        CountsBefore := RecordCounts(Header);
+        Request := Fixture.Request(Header, true);
+        Request.Replace('createInvoice', true);
+        Response := InvokeAndCheckLog("Message Type ori"::"Service.Contract.Sign", Request, '', 1033, false);
+        AssertSignedAndLocked(Header, Response, 'Locked');
+        Assert.AreEqual(CountsBefore, RecordCounts(Header), 'No filed contract, ledger entry or invoice was added.');
+        Fixture.Cleanup();
+    end;
+
+    [Test]
+    procedure Scenario_79_AC3_SignOnOpenSignedContractOnlyLocks()
+    var
+        Header: Record "Service Contract Header";
+        Request: JsonObject;
+        Response: JsonObject;
+        CountsBefore: Text;
+    begin
+        // Story #79 AC3 | Risk: Unlock, edit, Sign signs or invoices the contract a second time.
+        CreateSignedContract(Header);
+        Response := InvokeAndCheckLog("Message Type ori"::"Service.Contract.Unlock", Fixture.Request(Header, false), '', 1033, false);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), ResponseText(Response));
+        Header.Get(Header."Contract Type", Header."Contract No.");
+        Assert.AreEqual(Header."Change Status"::Open, Header."Change Status", 'Open for changes before Sign.');
+        CountsBefore := RecordCounts(Header);
+        Request := Fixture.Request(Header, true);
+        Request.Replace('createInvoice', true);
+        Response := InvokeAndCheckLog("Message Type ori"::"Service.Contract.Sign", Request, '', 1033, false);
+        AssertSignedAndLocked(Header, Response, 'Open');
+        Assert.AreEqual(CountsBefore, RecordCounts(Header), 'No filed contract, ledger entry or invoice was added.');
+        Fixture.Cleanup();
+    end;
+
+    /// <summary>Signs an owned contract without its first invoice, although that invoice is due.</summary>
+    local procedure CreateSignedContract(var Header: Record "Service Contract Header")
+    var
+        Filed: Record "Filed Service Contract Header";
+        Response: JsonObject;
+    begin
+        Fixture.Create(Header, false);
+        // The same period as in Scenario_AC01_InvoiceChoiceCreatesUnpostedInvoice, where createInvoice true does create an invoice.
+        Header."Next Invoice Period Start" := DMY2Date(1, 2, 2026);
+        Header.Modify();
+        Commit();
+        Response := InvokeAndCheckLog("Message Type ori"::"Service.Contract.Sign", Fixture.Request(Header, true), '', 1033, false);
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), ResponseText(Response));
+        Header.Get(Header."Contract Type", Header."Contract No.");
+        Assert.AreEqual(Header.Status::Signed, Header.Status, 'Signed by the first call.');
+        Assert.AreEqual(Header."Change Status"::Locked, Header."Change Status", 'Locked by the first call.');
+        Filed.SetRange("Contract No.", Header."Contract No.");
+        Assert.IsFalse(Filed.IsEmpty(), 'The first call filed the contract.');
+    end;
+
+    local procedure AssertSignedAndLocked(var Header: Record "Service Contract Header"; Response: JsonObject; ChangeStatusBefore: Text)
+    begin
+        Assert.AreEqual('Success', Data.TextValue(Response, 'status'), ResponseText(Response));
+        Assert.AreEqual('Signed', Data.TextValue(Response, 'contractStatus'), 'Contract status in the answer.');
+        Assert.AreEqual(ChangeStatusBefore, Data.TextValue(Response, 'changeStatusBefore'), 'Change status before.');
+        Assert.AreEqual('Locked', Data.TextValue(Response, 'changeStatusAfter'), 'Change status after.');
+        Assert.AreEqual('', Data.TextValue(Response, 'invoiceNo'), 'No invoice in the answer.');
+        Header.Get(Header."Contract Type", Header."Contract No.");
+        Assert.AreEqual(Header.Status::Signed, Header.Status, 'Persisted status.');
+        Assert.AreEqual(Header."Change Status"::Locked, Header."Change Status", 'Persisted change status.');
+    end;
+
+    local procedure RecordCounts(Header: Record "Service Contract Header"): Text
+    var
+        Filed: Record "Filed Service Contract Header";
+        GainLoss: Record "Contract Gain/Loss Entry";
+        Invoice: Record "Service Header";
+        Ledger: Record "Service Ledger Entry";
+    begin
+        Filed.SetRange("Contract No.", Header."Contract No.");
+        GainLoss.SetRange("Contract No.", Header."Contract No.");
+        Invoice.SetRange("Document Type", Invoice."Document Type"::Invoice);
+        // The owned customer has no other contract; this also finds an invoice that lost its contract number.
+        Invoice.SetRange("Customer No.", Header."Customer No.");
+        Ledger.SetRange("Service Contract No.", Header."Contract No.");
+        exit(StrSubstNo('filed %1, gain/loss %2, invoices %3, ledger %4', Filed.Count(), GainLoss.Count(), Invoice.Count(), Ledger.Count()));
     end;
 
     local procedure ResponseText(Response: JsonObject): Text
