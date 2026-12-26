@@ -453,5 +453,6 @@ Callers need the Bifröst full/write role plus native service contract/document 
 | 97793 | permissionset (test) | Svc Jobs Tst ori |
 | 97794 | permissionset (test) | Svc BC29 Gap Tst ori |
 | 97796 | codeunit (test) | Svc App Status Tests ori |
+| 97797 | codeunit (test) | Svc Order Preview Perm Tst ori |
 
 The periodic-job role tests include native `Service Documents - Edit` through the test-only permission set, in addition to native contract editing. This supplies the interaction-log insertion rights used by standard service document creation; it does not grant the Bifröst posting token.
