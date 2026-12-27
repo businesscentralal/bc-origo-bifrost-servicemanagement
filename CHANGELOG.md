@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Users without the app's permission sets can use the generic data types again (#83)
+
+- With Service Management installed, a user without `BIFROST Svc ori`, for example a dashboard viewer, got "the current permissions prevented the action" naming `Svc Post Restrict ori` on `Data.Records.Get` and on dashboard data sources. The five codeunits that subscribe to `Message Argument ori` (10076045, 10076064, 10076084, 10076109, 10076158) now have `InherentPermissions = X` and `InherentEntitlements = X`.
+- The guarded tables and fields are still refused for every user, and no data right or permission set is added to the app.
+- New test codeunit 97730 `Svc Guard Rights Tests ori` and test permission set 97731 `Svc DashRead Tst ori`. No new app object IDs.
 ### Posting previews say what to do about a Business Central refusal (#84)
 
 - `Service.Order.PreviewPost` and `Service.Document.PreviewPost` now answer a `BusinessCentralError` with `parameter` `no`, the document number in `received`, and a `nextStep` (1033 and 1039). For a posting date that is not allowed on a line, the next step names Posting Date on the order or document, User Setup and General Ledger Setup. The error text and `NothingToPreview` are unchanged, as is posting. The help error list of both types says so. No new app object IDs.
