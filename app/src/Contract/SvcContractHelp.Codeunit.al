@@ -46,11 +46,16 @@ codeunit 10076159 "Svc Contract Help ori"
     var
         Contract: Codeunit "Msg Contract Mgt ori";
         Fields: JsonArray;
+        FieldDescription: Text;
         Name: Text;
     begin
         Fields.Add(Contract.ResponseField('status', 'string', 'Success.'));
-        foreach Name in 'contractNo,systemId,contractStatus,changeStatusBefore,changeStatusAfter,nextInvoiceDate,nextInvoicePeriodStart,nextInvoicePeriodEnd,invoiceNo,nextStep'.Split(',') do
-            Fields.Add(Contract.ResponseField(Name, 'string', 'Persisted contract state, ISO date, newly created unposted invoice number (empty if none), or next operation.'));
+        foreach Name in 'contractNo,systemId,contractStatus,changeStatusBefore,changeStatusAfter,nextInvoiceDate,nextInvoicePeriodStart,nextInvoicePeriodEnd,invoiceNo,nextStep'.Split(',') do begin
+            FieldDescription := 'Persisted contract state, ISO date, newly created unposted invoice number (empty if none), or next operation.';
+            if (Operation = 'Sign') and (Name = 'contractStatus') then
+                FieldDescription := 'Contract status after the call. Signed is not proof that this call signed the contract; it may have been signed before.';
+            Fields.Add(Contract.ResponseField(Name, 'string', FieldDescription));
+        end;
         if Operation = 'Make' then begin
             Fields.Add(Contract.ResponseField('contractQuoteNo', 'string', 'The quote that was filed and removed.'));
             Fields.Add(Contract.ResponseField('filedQuoteEntryNo', 'integer', 'Entry number of the filed quote.'));
@@ -71,7 +76,10 @@ codeunit 10076159 "Svc Contract Help ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The selected contract or quote does not exist.', 'Read the contracts and send an existing identifier. A converted quote has been removed.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Supplied identifiers select different contracts.', 'Send identifiers for the same contract.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The service write role or native permissions are missing.', 'Ask an administrator for the service write role and native contract permissions.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The requested change status is already set, a date choice was refused, or a signed contract has new lines.', 'Review the contract and requested choices. Complete new-line addenda in the client before locking.'));
+        if Operation = 'Sign' then
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'A date choice was refused, or a signed contract has new lines.', 'Review the contract and requested choices. Complete new-line addenda in the client before locking.'))
+        else
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The requested change status is already set, a date choice was refused, or a signed contract has new lines.', 'Review the contract and requested choices. Complete new-line addenda in the client before locking.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the operation; its own reason is returned. Nothing was changed.', 'Correct the named field or setup and retry.'));
         if Operation in ['Make', 'Sign'] then begin
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConfirmationRequired, 'One contract requires explicit confirmation.', 'Send expectedCount: 1.'));
@@ -81,11 +89,16 @@ codeunit 10076159 "Svc Contract Help ori"
 
     /// <summary>Classifies non-posting operations as writes under the 21 November ruling.</summary>
     internal procedure GetEffect(var Effect: JsonObject; Operation: Text)
+    var
+        Changes: Text;
     begin
+        Changes := 'Updates the service contract through the native lifecycle. Conversion files and removes the quote and creates a signed, locked contract. Signing can create an unposted invoice; no invoice is posted.';
+        if Operation = 'Sign' then
+            Changes += ' Signing a contract that is already signed and locked answers Success and changes nothing.';
         Effect.Add('effect', 'write');
         Effect.Add('idempotent', false);
         Effect.Add('permissionSet', 'BIFROST Svc ori');
-        Effect.Add('changes', 'Updates the service contract through the native lifecycle. Conversion files and removes the quote and creates a signed, locked contract. Signing can create an unposted invoice; no invoice is posted.');
+        Effect.Add('changes', Changes);
         Effect.Add('preconditions', 'Service write role, native contract permissions and valid contract setup. Conversion and signing additionally require explicit expectedCount: 1.');
     end;
 

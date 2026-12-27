@@ -156,7 +156,9 @@ codeunit 10076151 "Svc Contract Sign Impl ori" implements "Msg Interface ori", "
     /// <summary>Explains transaction and retry behavior.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'The native operation runs without prompts. Failed operations roll back. Omit Commit keeps the caller transaction. Conversion files and removes the quote and already signs the contract; retrying the removed quote returns RecordNotFound. Locking a signed contract with new lines requires the native addendum workflow in the client.';
+        Notes := 'The native operation runs without prompts. Failed operations roll back. Omit Commit keeps the caller transaction. Conversion files and removes the quote and already signs the contract; retrying the removed quote returns RecordNotFound. Locking a signed contract with new lines requires the native addendum workflow in the client.' +
+            ' A repeated call on a signed, locked contract is accepted: it answers Success and changes nothing. It creates no new filed contract, ledger entry or invoice, also with createInvoice: true. Success with contractStatus Signed therefore does not prove that this call signed the contract. If you must know, read the contract status before the call. The repeated call still needs expectedCount: 1.' +
+            ' On a signed contract that is open for changes, for example after Service.Contract.Unlock, the call locks the contract and signs nothing. Service.Contract.Lock is the normal way to finish an edit. The checks for locking apply, and a contract with new lines is refused.';
         exit(true);
     end;
 
