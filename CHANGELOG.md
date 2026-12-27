@@ -5,6 +5,11 @@
 ### "Nothing to post" refusal is Icelandic in 1039 (#86)
 
 - `Service.Order.Post` and `Service.Order.PreviewPost` now refuse an order with nothing to post with the app's own text, in English and Icelandic: "There is nothing to post: no line on the order has a quantity for the chosen options." Before, the text was Business Central's own and stayed English when Microsoft's Icelandic language app was not installed. Error code, `parameter` and next step are unchanged; texts from the posting itself are unchanged. No new object IDs.
+### Unknown parameters are refused in Service.Order.PreviewPost and Service.Resource.Suggest (#85)
+
+- `Service.Order.PreviewPost` and `Service.Resource.Suggest` now answer `UnknownParameter` for a key that is not in their help, name it in `parameter` and list the accepted parameters in the next step (1033 and 1039). Before, a misspelled key was ignored: `shp` previewed ship and invoice, `dateform` ranked for the work date. The preview answers the first unknown key before it looks for the order; `expectedCount` belongs to `Service.Order.Post` and is refused in the preview. `Service.Resource.Suggest` adds unknown keys to its collected errors.
+- The other 21 message types of the app already refused an unknown key and keep doing so. The help cause of `UnknownParameter` for the order, quote and post types no longer says that Foundation did the refusal.
+- New test codeunit 97722 `Svc Unknown Param Tests ori` sends one unknown key to every message type of the app. No new app object IDs.
 
 ### Icelandic setup step names the page and tab (#80)
 

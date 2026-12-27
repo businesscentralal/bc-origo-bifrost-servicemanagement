@@ -1305,6 +1305,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=forskoða bókun þjónustupöntunar, herma bókun, hvað myndi bókast, athuga áður en þjónustupöntun er reikningsfærð</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Order Preview Impl ori - Method GetKeywords - NamedType KeywordsLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2572135298 - Method 3268940152 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is not a parameter here.</source>
+          <target>%1 er ekki færibreyta hér.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er ekki færibreyta hér.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Order Preview Impl ori - Method OnlyDeclaredKeys - NamedType UnknownLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2572135298 - Method 3268940152 - NamedType 2001379935" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove %1. The parameters are no, systemId, ship, consume and invoice.</source>
+          <target>Fjarlægðu %1. Færibreyturnar eru no, systemId, ship, consume og invoice.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Fjarlægðu %1. Færibreyturnar eru no, systemId, ship, consume og invoice.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Order Preview Impl ori - Method OnlyDeclaredKeys - NamedType UnknownNextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3821304223 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Releases a service order for warehouse handling with the standard Business Central release. To change it again, use Service.Order.Reopen.</source>
           <target>Gefur út þjónustupöntun fyrir vöruhúsameðhöndlun með venjulegri útgáfu Business Central. Til að breyta henni aftur, notaðu Service.Order.Reopen.</target>
@@ -1922,6 +1934,18 @@
           <target>top verður að vera heiltala frá 1 til 100.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=top verður að vera heiltala frá 1 til 100.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Resource Suggest ori - NamedType TopLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2490755880 - NamedType 1773691126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 is not a parameter here.</source>
+          <target>%1 er ekki færibreyta hér.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=%1 er ekki færibreyta hér.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Resource Suggest ori - NamedType UnknownLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2490755880 - NamedType 2001379935" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Remove %1. The parameters are documentNo, serviceItemLineNo, systemId, resourceGroupNo, dateFrom, dateTo, includeUnqualified and top.</source>
+          <target>Fjarlægðu %1. Færibreyturnar eru documentNo, serviceItemLineNo, systemId, resourceGroupNo, dateFrom, dateTo, includeUnqualified og top.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = parameter, is-IS=Fjarlægðu %1. Færibreyturnar eru documentNo, serviceItemLineNo, systemId, resourceGroupNo, dateFrom, dateTo, includeUnqualified og top.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Resource Suggest ori - NamedType UnknownNextLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3193347670 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Undoes posted service shipment lines that were not consumed or invoiced: posts correcting entries and puts the quantity back on the service order. Commits and cannot be undone.</source>

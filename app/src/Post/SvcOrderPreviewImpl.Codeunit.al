@@ -46,6 +46,8 @@ codeunit 10076081 "Svc Order Preview Impl ori" implements "Msg Interface ori", "
     begin
         Argument.AssertIsLicensed();
         Argument.AssertVersion1();
+        if not OnlyDeclaredKeys(Argument) then
+            exit;
         if Argument."Omit Commit" then begin
             Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, OmitCommitErr, '', '', '', OmitCommitNextLbl);
             exit;
@@ -85,6 +87,21 @@ codeunit 10076081 "Svc Order Preview Impl ori" implements "Msg Interface ori", "
         Response.Add('preview', PreviewArray);
         Argument.SetResponseJson(Response);
         Argument."Content Type" := Argument.GetContentTypeJson();
+    end;
+
+    local procedure OnlyDeclaredKeys(var Argument: Record "Message Argument ori"): Boolean
+    var
+        KeyName: Text;
+        UnknownLbl: Label '%1 is not a parameter here.', Comment = '%1 = parameter, is-IS=%1 er ekki færibreyta hér.';
+        UnknownNextLbl: Label 'Remove %1. The parameters are no, systemId, ship, consume and invoice.', Comment = '%1 = parameter, is-IS=Fjarlægðu %1. Færibreyturnar eru no, systemId, ship, consume og invoice.';
+    begin
+        // Foundation runs a read type with an unknown key unless the caller asks for the strict check.
+        foreach KeyName in Argument.GetRequestJson().Keys() do
+            if not (KeyName in ['no', 'systemId', 'ship', 'consume', 'invoice']) then begin
+                Argument.RespondWithError("Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownLbl, KeyName), KeyName, '', '', StrSubstNo(UnknownNextLbl, KeyName));
+                exit(false);
+            end;
+        exit(true);
     end;
 
     /// <summary>Listed only for callers holding the posting token, as Foundation lists its preview types.</summary>
