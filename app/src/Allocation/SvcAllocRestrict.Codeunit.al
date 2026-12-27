@@ -7,6 +7,8 @@ using Origo.Bifrost;
 codeunit 10076064 "Svc Alloc Restrict ori"
 {
     Access = Internal;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     [EventSubscriber(ObjectType::Table, Database::"Message Argument ori", OnAfterIsFieldWriteRestrictedForDataRecords, '', false, false)]
     local procedure RestrictAllocationFields(TableNo: Integer; FieldNo: Integer; Force: Boolean; var IsRestricted: Boolean)
