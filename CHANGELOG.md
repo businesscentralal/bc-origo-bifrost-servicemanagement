@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Icelandic setup step names the page and tab (#80)
+
+- `Help.Apps.Get` in Icelandic (1039): the `SERVICESETUP` step, and the next step when Service Mgt. Setup is missing, now name the page and FastTab as the Icelandic client shows them: "Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð." English texts, step codes, order and links are unchanged.
+- Translation and tests only: `Svc App Status ori` (10076176) and its tests (97796); no new object IDs.
+
 ### Service.Contract.Sign help explains a repeated Sign (#79)
 
 - The help of `Service.Contract.Sign` now says that a repeated call on a signed, locked contract is accepted, answers `Success` and changes nothing, also with `createInvoice: true`. `contractStatus` is the status after the call, not proof that this call signed the contract. On a signed contract that is open for changes, the call locks the contract and signs nothing; `Service.Contract.Lock` is the normal way to finish an edit. `PreconditionFailed` for Sign names only its real cases: a refused date choice, or a signed contract with new lines.

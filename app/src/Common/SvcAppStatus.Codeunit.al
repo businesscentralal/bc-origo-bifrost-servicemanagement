@@ -27,7 +27,7 @@ codeunit 10076176 "Svc App Status ori"
         DocumentNameLbl: Label 'Service document number series', Comment = 'is-IS=Númeraraðir þjónustuskjala';
         PostingNameLbl: Label 'Posted service document number series', Comment = 'is-IS=Númeraraðir bókaðra þjónustuskjala';
         ContractNameLbl: Label 'Service contract number series', Comment = 'is-IS=Númeraraðir þjónustusamninga';
-        SetupActionLbl: Label 'Open Service Mgt. Setup and fill in the Numbering tab.', Comment = 'is-IS=Opnaðu Service Mgt. Setup og fylltu út flipann Numbering.';
+        SetupActionLbl: Label 'Open Service Mgt. Setup and fill in the Numbering tab.', Comment = 'is-IS=Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð.';
         DocumentActionLbl: Label 'In Service Mgt. Setup, fill in Service Order Nos., Service Quote Nos., Service Invoice Nos. and Service Credit Memo Nos.', Comment = 'is-IS=Fylltu út Service Order Nos., Service Quote Nos., Service Invoice Nos. og Service Credit Memo Nos. í Service Mgt. Setup.';
         PostingActionLbl: Label 'In Service Mgt. Setup, fill in Posted Service Shipment Nos., Posted Service Invoice Nos. and Posted Serv. Credit Memo Nos.', Comment = 'is-IS=Fylltu út Posted Service Shipment Nos., Posted Service Invoice Nos. og Posted Serv. Credit Memo Nos. í Service Mgt. Setup.';
         ContractActionLbl: Label 'In Service Mgt. Setup, fill in Service Contract Nos., Contract Invoice Nos. and Contract Credit Memo Nos.', Comment = 'is-IS=Fylltu út Service Contract Nos., Contract Invoice Nos. og Contract Credit Memo Nos. í Service Mgt. Setup.';

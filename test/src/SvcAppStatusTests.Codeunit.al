@@ -23,7 +23,7 @@ codeunit 97796 "Svc App Status Tests ori"
         SeriesTok: Label 'SVC97796', Locked = true;
         ResourceSuggestTok: Label 'Service.Resource.Suggest', Locked = true;
         SetupActionEnTxt: Label 'Open Service Mgt. Setup and fill in the Numbering tab.', Locked = true;
-        SetupActionIsTxt: Label 'Opnaðu Service Mgt. Setup og fylltu út flipann Numbering.', Locked = true;
+        SetupActionIsTxt: Label 'Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð.', Locked = true;
         PostingActionEnTxt: Label 'In Service Mgt. Setup, fill in Posted Service Shipment Nos., Posted Service Invoice Nos. and Posted Serv. Credit Memo Nos.', Locked = true;
         PostingActionIsTxt: Label 'Fylltu út Posted Service Shipment Nos., Posted Service Invoice Nos. og Posted Serv. Credit Memo Nos. í Service Mgt. Setup.', Locked = true;
         ReadyActionEnTxt: Label 'Find the best resource for a service item line with Service.Resource.Suggest.', Locked = true;
@@ -141,6 +141,8 @@ codeunit 97796 "Svc App Status Tests ori"
             Step.AsObject().Get('completed', Token);
             Assert.IsFalse(Token.AsValue().AsBoolean(), 'No step is done: ' + TextOf(Step.AsObject(), 'code'));
             Assert.AreNotEqual('', TextOf(Step.AsObject(), 'text'), 'Each step says what to do.');
+            if TextOf(Step.AsObject(), 'code') = 'SERVICESETUP' then
+                Assert.AreEqual(ExpectedNextStep, TextOf(Step.AsObject(), 'text'), 'The setup step names the page and tab in the session language.');
             Assert.AreNotEqual('', TextOf(Step.AsObject(), 'pageUrl'), 'Each step links its setup page.');
         end;
         Assert.AreEqual('SERVICESETUP,DOCUMENTNOS,POSTINGNOS,CONTRACTNOS,', Codes, 'Steps in the order a person does them.');
