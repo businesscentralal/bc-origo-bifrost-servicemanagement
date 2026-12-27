@@ -120,7 +120,6 @@ codeunit 97780 "Svc Suggest Tests ori"
         Other: Record "Service Header";
         Request: JsonObject;
         Response: JsonObject;
-        Serialized: Text;
     begin
         Initialize(OldSkills::"Code Shown");
         // Unknown service item line
@@ -181,12 +180,12 @@ codeunit 97780 "Svc Suggest Tests ori"
         Request.Add('top', 101);
         Response := Data.Invoke("Message Type ori"::"Service.Resource.Suggest", Request, '', 1033, true);
         Data.AssertRefusal(Response, 'InvalidParameter');
-        // Unknown key: a plain call answers with a warning, a strict call refuses
+        // Unknown key: refused by a plain call and by a strict call
         Request := LineRequest(false);
         Request.Add('extra', 'x');
         Response := Data.Invoke("Message Type ori"::"Service.Resource.Suggest", Request, '', 1033, true);
-        Response.WriteTo(Serialized);
-        Assert.IsTrue(Serialized.Contains('extra'), 'The unknown key is reported.');
+        Data.AssertRefusal(Response, 'UnknownParameter');
+        Assert.AreEqual('extra', Data.TextValue(Response, 'parameter'), 'The plain call names the unknown key.');
         Response := InvokeStrict(Request);
         Fixture.RestoreOptions(OldSkills, OldZones);
         Data.AssertRefusal(Response, 'UnknownParameter');

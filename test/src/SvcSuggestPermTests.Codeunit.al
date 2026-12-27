@@ -40,6 +40,29 @@ codeunit 97781 "Svc Suggest Perm Tests ori"
     end;
 
     [Test]
+    procedure Scenario_ReadRole_UnknownParameter()
+    var
+        Request: JsonObject;
+        Response: JsonObject;
+        OldSkills: Option "Code Shown","Warning Displayed","Not Used";
+        OldZones: Option "Code Shown","Warning Displayed","Not Used";
+    begin
+        // #85: the restricted read role gets the unknown key named, not a ranking for another period
+        Request := Prepare(OldSkills, OldZones);
+        Request.Add('dateform', '2027-01-01');
+        LowerPermissions.SetExactPermissionSet('BIFROST Read ori');
+        LowerPermissions.AddPermissionSet('D365 BASIC');
+        LowerPermissions.AddPermissionSet('D365 READ');
+        LowerPermissions.AddPermissionSet('Svc NoGrant Tst ori');
+        Response := Data.Invoke("Message Type ori"::"Service.Resource.Suggest", Request, '', 1033, true);
+        LowerPermissions.SetOutsideO365Scope();
+        Fixture.RestoreOptions(OldSkills, OldZones);
+        Data.AssertRefusal(Response, 'UnknownParameter');
+        Assert.AreEqual('dateform', Data.TextValue(Response, 'parameter'), 'The unknown key is named.');
+        Assert.IsFalse(Response.Contains('resources'), 'No ranking is returned.');
+    end;
+
+    [Test]
     procedure Scenario_AC05_NoServiceRead_PermissionDenied()
     var
         Request: JsonObject;

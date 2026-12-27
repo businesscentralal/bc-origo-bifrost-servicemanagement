@@ -57,6 +57,8 @@ codeunit 10076132 "Svc Resource Suggest ori"
         ReadGroupLbl: Label 'Read resource groups with Data.Records.Get (table Resource Group).', Comment = 'is-IS=Lestu forðaflokka með Data.Records.Get (tafla Resource Group).';
         DeniedLbl: Label 'You do not have permission to read %1.', Comment = '%1 = table caption, is-IS=Þú hefur ekki heimild til að lesa %1.';
         ProblemsLbl: Label 'Several parameters are invalid. Nothing was read.', Comment = 'is-IS=Nokkrar færibreytur eru ógildar. Ekkert var lesið.';
+        UnknownLbl: Label '%1 is not a parameter here.', Comment = '%1 = parameter, is-IS=%1 er ekki færibreyta hér.';
+        UnknownNextLbl: Label 'Remove %1. The parameters are documentNo, serviceItemLineNo, systemId, resourceGroupNo, dateFrom, dateTo, includeUnqualified and top.', Comment = '%1 = parameter, is-IS=Fjarlægðu %1. Færibreyturnar eru documentNo, serviceItemLineNo, systemId, resourceGroupNo, dateFrom, dateTo, includeUnqualified og top.';
         DeniedNextLbl: Label 'Ask an administrator for read access to service management and resources.', Comment = 'is-IS=Biddu kerfisstjóra um lesaðgang að þjónustustjórnun og forða.';
 
     /// <summary>Reads the request, resolves the service item line and returns the ranked resources.</summary>
@@ -118,6 +120,7 @@ codeunit 10076132 "Svc Resource Suggest ori"
     var
         Value: Text;
     begin
+        CollectUnknownKeys(Request, Argument);
         DocumentNo := CopyStr(ReadCode(Request, 'documentNo', MaxStrLen(DocumentNo), Argument, DocumentSent), 1, MaxStrLen(DocumentNo));
         LineNo := ReadInteger(Request, 'serviceItemLineNo', Argument, LineSent);
         Value := ReadCode(Request, 'systemId', 50, Argument, SystemIdSent);
@@ -144,6 +147,16 @@ codeunit 10076132 "Svc Resource Suggest ori"
                 LineSent and not DocumentSent:
                     Argument.AddError("Bifrost Error Code ori"::MissingParameter, MissingDocumentLbl, 'documentNo', '', '', MissingDocumentLbl);
             end;
+    end;
+
+    local procedure CollectUnknownKeys(Request: JsonObject; var Argument: Record "Message Argument ori")
+    var
+        KeyName: Text;
+    begin
+        // Foundation runs a read type with an unknown key unless the caller asks for the strict check.
+        foreach KeyName in Request.Keys() do
+            if not (KeyName in ['documentNo', 'serviceItemLineNo', 'systemId', 'resourceGroupNo', 'dateFrom', 'dateTo', 'includeUnqualified', 'top']) then
+                Argument.AddError("Bifrost Error Code ori"::UnknownParameter, StrSubstNo(UnknownLbl, KeyName), KeyName, '', '', StrSubstNo(UnknownNextLbl, KeyName));
     end;
 
     local procedure ResolveLine(var Argument: Record "Message Argument ori"): Boolean

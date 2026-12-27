@@ -219,6 +219,7 @@ Post a service order (ship, consume, invoice) and preview the entries first.
 ```
 
 - Options: Ship, Invoice, Ship and Invoice (default when no flag is sent) and Ship and Consume. `consume` only with `ship`, never with `invoice`. The user's service invoice posting policy applies.
+- An unknown key is refused with `UnknownParameter` before the order is looked up (#85). `expectedCount` belongs to Post only; the preview refuses it.
 - Set `Qty. to Ship`, `Qty. to Consume` and `Qty. to Invoice` on the lines with `Data.Records.Set`. The posted-quantity fields are refused there.
 - Post commits (Business Central's own commit in `Service-Post` is kept) and needs the permission set `BIFROST SvcPost ori`, which is not part of `BIFROST SvcFull ori` or `BIFROST SvcRead ori`. PreviewPost is listed only for holders of that set. PreviewPost is a read type (direction Outbound, effect read); 28.0.0.0 listed Service.Order.PreviewPost as Both, so send it through the read path.
 
@@ -329,6 +330,8 @@ Object ids are an offset block (10076120–10076121, tests 97790–97792) becaus
 ## Service.Resource.Suggest (#27)
 
 `Service.Resource.Suggest` is a read. For one service item line of a service order (`documentNo` + `serviceItemLineNo`, or the line `systemId`) and a period of at most 31 days (`dateFrom`, `dateTo`, default the work date), it ranks the resources: qualified first, then in the order service zone, then most available hours (capacity minus active, unposted service order allocations), then resource no. Optional `resourceGroupNo`, `includeUnqualified` (default false) and `top` (default 20, max 100). Qualification is Business Central's own `QualifiedForServiceItemLine`. When Resource Skills Option is Not Used, every resource is returned with `qualified` = null; when Service Zones Option is Not Used or the order has no zone, `inServiceZone` = null. Blocked resources are left out. Nothing is written, so there is no confirmation and no write gate; the type is in `BIFROST SvcRead ori`. A caller without native read access to service headers, service item lines, service setup, resources, skills, service zones, capacity or allocations gets `PermissionDenied` (a standard reader has `D365 READ`).
+
+An unknown key is refused with `UnknownParameter`, collected with the other parameter errors (#85). Test codeunit 97722 `Svc Unknown Param Tests ori` sends an unknown key to every message type of the app.
 
 `Service.Dispatch.Get` is not built: the dispatch board is a plain read of `Service Header` (Document Type Order, sorted by Status, Response Date, Response Time, Priority, with `No. of Allocations` and `Reallocation Needed`), documented in the help as a `Data.Records.Get` recipe, as recommended in the issue (open question 2). Pre-merge Web Client UI: no UI change.
 

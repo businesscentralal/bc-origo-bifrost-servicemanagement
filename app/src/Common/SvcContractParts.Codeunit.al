@@ -50,7 +50,7 @@ codeunit 10076040 "Svc Contract Parts ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::RecordNotFound, 'The service document was not found.', 'Read Service Header with Data.Records.Get.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::ConflictingIdentifiers, 'Identifiers name different service documents.', 'Send identifiers belonging to the same document.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MultipleErrors, 'Several declared parameters are invalid; nothing changed.', 'Correct each returned parameter error.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'Foundation rejected an undeclared parameter before executing the message type.', 'Remove the undeclared parameter.'));
+        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::UnknownParameter, 'The request carries a parameter that is not declared; nothing was run.', 'Remove the undeclared parameter.'));
     end;
 
     /// <summary>Describes the service release/reopen result.</summary>
