@@ -77,6 +77,8 @@ Applies, previews or resets a service price adjustment on one service item line 
 
 `Service.Resource.Suggest` is a read. For one service item line of a service order (`documentNo` + `serviceItemLineNo`, or the line `systemId`) and a period of at most 31 days (`dateFrom`, `dateTo`, default the work date), it ranks the resources: qualified first, then in the order service zone, then most available hours (capacity minus active, unposted service order allocations), then resource no. Optional `resourceGroupNo`, `includeUnqualified` (default false) and `top` (default 20, max 100). Qualification is Business Central's own `QualifiedForServiceItemLine`. When Resource Skills Option is Not Used, every resource is returned with `qualified` = null; when Service Zones Option is Not Used or the order has no zone, `inServiceZone` = null. Blocked resources are left out. Nothing is written, so there is no confirmation and no write gate; the type is in `BIFROST SvcRead ori`. A caller without native read access to service headers, service item lines, service setup, resources, skills, service zones, capacity or allocations gets `PermissionDenied` (a standard reader has `D365 READ`).
 
+An unknown key is refused with `UnknownParameter`, collected with the other parameter errors (#85). Test codeunit 97722 `Svc Unknown Param Tests ori` sends an unknown key to every message type of the app.
+
 `Service.Dispatch.Get` is not built: the dispatch board is a plain read of `Service Header` (Document Type Order, sorted by Status, Response Date, Response Time, Priority, with `No. of Allocations` and `Reallocation Needed`), documented in the help as a `Data.Records.Get` recipe, as recommended in the issue (open question 2). Pre-merge Web Client UI: no UI change.
 
 | Id | Object | Name |
@@ -217,6 +219,7 @@ Post a service order (ship, consume, invoice) and preview the entries first.
 ```
 
 - Options: Ship, Invoice, Ship and Invoice (default when no flag is sent) and Ship and Consume. `consume` only with `ship`, never with `invoice`. The user's service invoice posting policy applies.
+- An unknown key is refused with `UnknownParameter` before the order is looked up (#85). `expectedCount` belongs to Post only; the preview refuses it.
 - Set `Qty. to Ship`, `Qty. to Consume` and `Qty. to Invoice` on the lines with `Data.Records.Set`. The posted-quantity fields are refused there.
 - Nothing to post: when the lines hold no quantity for the chosen options, both types answer `PreconditionFailed`. When a quantity is there but the preview produces no entries or Business Central finds nothing to post, PreviewPost answers `NothingToPreview`. Example: `ship` with `consume` while `Qty. to Consume` is zero on every line; Service.Order.Post then answers `BusinessCentralError` and posts nothing. Send `ship` alone to ship only.
 - In an AL Omit Commit chain, native posting errors propagate unchanged so the caller can roll back. Normal calls return `BusinessCentralError` JSON. A successful post retains BC commits in both modes.
