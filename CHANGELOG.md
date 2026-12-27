@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Icelandic setup step names the page and tab (#80)
+
+- `Help.Apps.Get` in Icelandic (1039): the `SERVICESETUP` step, and the next step when Service Mgt. Setup is missing, now name the page and FastTab as the Icelandic client shows them: "Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð." English texts, step codes, order and links are unchanged.
+- Translation and tests only: `Svc App Status ori` (10076176) and its tests (97796); no new object IDs.
+
 ### Rights tests for Service.Order.PreviewPost (#78)
 
 - New test codeunit 97721 `Svc Order Preview Perm Tst ori`. A read role and a caller without any service rights are refused with a permission error that shows no preview, totals, entry counts or ledger amounts, and nothing is posted. The forbidden fields are searched in structured answers and in raised errors, and a separate test proves that an error with such a field is rejected. `BIFROST Full ori` with the native posting sets, but without `BIFROST SvcPost ori`, still gets the preview: a preview is a read type and has no posting gate.

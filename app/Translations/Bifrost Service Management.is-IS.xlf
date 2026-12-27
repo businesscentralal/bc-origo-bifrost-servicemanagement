@@ -359,8 +359,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 691952617 - NamedType 1741617693" size-unit="char" translate="yes" xml:space="preserve">
           <source>Open Service Mgt. Setup and fill in the Numbering tab.</source>
-          <target>Opnaðu Service Mgt. Setup og fylltu út flipann Numbering.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu Service Mgt. Setup og fylltu út flipann Numbering.</note>
+          <target>Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc App Status ori - NamedType SetupActionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 691952617 - NamedType 2223675934" size-unit="char" translate="yes" xml:space="preserve">
