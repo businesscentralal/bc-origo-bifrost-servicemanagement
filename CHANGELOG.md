@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Service.Contract.Sign help explains a repeated Sign (#79)
+
+- The help of `Service.Contract.Sign` now says that a repeated call on a signed, locked contract is accepted, answers `Success` and changes nothing, also with `createInvoice: true`. `contractStatus` is the status after the call, not proof that this call signed the contract. On a signed contract that is open for changes, the call locks the contract and signs nothing; `Service.Contract.Lock` is the normal way to finish an edit. `PreconditionFailed` for Sign names only its real cases: a refused date choice, or a signed contract with new lines.
+- Help text and tests only: no change in answers, texts, objects or translations; no new object IDs. The help of `Service.ContractQuote.MakeContract`, `Service.Contract.Lock` and `Service.Contract.Unlock` is unchanged.
+
 ### PreviewPost help lists NothingToPreview (#81)
 
 - The errors chapter of `Service.Order.PreviewPost` and `Service.Document.PreviewPost` now lists `NothingToPreview`, which both could already answer. For orders it names the reported case: `ship` with `consume` while `Qty. to Consume` is zero on every line. `Service.Order.Post` refuses the same request and posts nothing, so preview and posting agree. `PreconditionFailed` stays the answer when the lines hold no quantity for the chosen options.
