@@ -116,7 +116,9 @@ When Service Zones Option is Warning Displayed, a resource outside the order zon
 | 97728 | codeunit | Svc Alloc Contract Tests ori |
 | 97729 | codeunit | Svc Alloc Perm Tests ori |
 
-Object ids 10076065–10076074 and test ids 97730–97739 are reserved for this story.
+Object ids 10076065–10076074 and test ids 97730–97739 are reserved for this story. Of those test ids, 97730 and 97731 were later used by the guard rights tests (#83).
+
+A codeunit that subscribes to events on `Message Argument ori` needs `InherentPermissions = X` and `InherentEntitlements = X`: Foundation raises the events in the calling user's session (#83). Test codeunit 97730 `Svc Guard Rights Tests ori` fails when one lacks them; test permission set 97731 `Svc DashRead Tst ori` is its reader role.
 
 ## Issue #4 service order lifecycle
 

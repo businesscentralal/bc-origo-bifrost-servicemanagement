@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Users without the app's permission sets can use the generic data types again (#83)
+
+- With Service Management installed, a user without `BIFROST Svc ori`, for example a dashboard viewer, got "the current permissions prevented the action" naming `Svc Post Restrict ori` on `Data.Records.Get` and on dashboard data sources. The five codeunits that subscribe to `Message Argument ori` (10076045, 10076064, 10076084, 10076109, 10076158) now have `InherentPermissions = X` and `InherentEntitlements = X`.
+- The guarded tables and fields are still refused for every user, and no data right or permission set is added to the app.
+- New test codeunit 97730 `Svc Guard Rights Tests ori` and test permission set 97731 `Svc DashRead Tst ori`. No new app object IDs.
+
 ### "Nothing to post" refusal is Icelandic in 1039 (#86)
 
 - `Service.Order.Post` and `Service.Order.PreviewPost` now refuse an order with nothing to post with the app's own text, in English and Icelandic: "There is nothing to post: no line on the order has a quantity for the chosen options." Before, the text was Business Central's own and stayed English when Microsoft's Icelandic language app was not installed. Error code, `parameter` and next step are unchanged; texts from the posting itself are unchanged. No new object IDs.

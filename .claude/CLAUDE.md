@@ -100,6 +100,7 @@ Key rules always in effect:
 - Errors are returned as `status = Error` with a helpful message; never let an unhandled exception reach the API.
 
 ## Test App Rules
+- A codeunit that subscribes to events on `Message Argument ori` needs `InherentPermissions = X` and `InherentEntitlements = X`; test 97730 checks it (#83). The role reads in 97730 show a missing right only when the codeunit runs alone in a fresh session, and local tenants do not all enforce it (is29-NN did, w129-NN did not).
 - The test app uses Bifröst Foundation's public API only. Run message types through the public `Dispatcher ori`.
 
 ## Testing Through the MCP Server
@@ -166,7 +167,7 @@ through `Help.Implementation.Get` / `describe_message_type`.
 
 `Service.Allocation.Allocate` allocates or reallocates a resource on a service order item line. It accepts `documentNo`, `systemId`, `entryNo` or a plain `subject`. `allocatedHours` is required. Send `resourceNo` or `resourceGroupNo`. An active entry is moved with `SetHideDialog` so no modal page runs. Cancellation is not supported. Orders only.
 
-Object ids 10076065–10076074 and test ids 97730–97739 are reserved. Pre-merge Web Client UI is not run here: Service Management UI needs a Premium licence and is UAT after deployment (issue comment 6576452597). That is `NOT_RUN`, not a pass.
+Object ids 10076065–10076074 and test ids 97730–97739 are reserved (97730 and 97731 are used by the #83 guard rights tests). Pre-merge Web Client UI is not run here: Service Management UI needs a Premium licence and is UAT after deployment (issue comment 6576452597). That is `NOT_RUN`, not a pass.
 
 The shared lookup and contract parts support the subsequent service lifecycle stories.
 Native tests use self-created fixtures and the public Foundation dispatcher; the
