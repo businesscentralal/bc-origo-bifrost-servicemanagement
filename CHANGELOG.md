@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### "Nothing to post" refusal is Icelandic in 1039 (#86)
+
+- `Service.Order.Post` and `Service.Order.PreviewPost` now refuse an order with nothing to post with the app's own text, in English and Icelandic: "There is nothing to post: no line on the order has a quantity for the chosen options." Before, the text was Business Central's own and stayed English when Microsoft's Icelandic language app was not installed. Error code, `parameter` and next step are unchanged; texts from the posting itself are unchanged. No new object IDs.
+
 ### Icelandic setup step names the page and tab (#80)
 
 - `Help.Apps.Get` in Icelandic (1039): the `SERVICESETUP` step, and the next step when Service Mgt. Setup is missing, now name the page and FastTab as the Icelandic client shows them: "Opnaðu Uppsetning þjónustukerfis og fylltu út flipann Númeraröð." English texts, step codes, order and links are unchanged.

@@ -1359,6 +1359,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Biddu stjórnanda um að skoða regluna í notandauppsetningu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Post Options ori - Method CheckPolicy - NamedType PolicyNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4273898622 - Method 2147372879 - NamedType 272352229" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There is nothing to post: no line on the order has a quantity for the chosen options.</source>
+          <target>Ekkert er til að bóka: engin lína í pöntuninni er með magn fyrir valda kosti.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ekkert er til að bóka: engin lína í pöntuninni er með magn fyrir valda kosti.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Post Options ori - Method CheckSomethingToPost - NamedType NothingToPostErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4273898622 - Method 2147372879 - NamedType 635097044" size-unit="char" translate="yes" xml:space="preserve">
           <source>Set Qty. to Ship, Qty. to Consume or Qty. to Invoice on the lines with Data.Records.Set.</source>
           <target>Settu Qty. to Ship, Qty. to Consume eða Qty. to Invoice á línurnar með Data.Records.Set.</target>

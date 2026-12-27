@@ -5,7 +5,6 @@ using Microsoft.Sales.Receivables;
 using Microsoft.Service.Document;
 using Microsoft.Service.History;
 using Microsoft.Service.Ledger;
-using Microsoft.Utilities;
 using Origo.Bifrost;
 using System.Security.User;
 
@@ -142,7 +141,7 @@ codeunit 10076083 "Svc Post Options ori"
     internal procedure CheckSomethingToPost(var Argument: Record "Message Argument ori"; Header: Record "Service Header"; Ship: Boolean; Consume: Boolean; Invoice: Boolean): Boolean
     var
         Line: Record "Service Line";
-        DocumentErrors: Codeunit "Document Errors Mgt.";
+        NothingToPostErr: Label 'There is nothing to post: no line on the order has a quantity for the chosen options.', Comment = 'is-IS=Ekkert er til að bóka: engin lína í pöntuninni er með magn fyrir valda kosti.';
         NothingNextLbl: Label 'Set Qty. to Ship, Qty. to Consume or Qty. to Invoice on the lines with Data.Records.Set.', Comment = 'is-IS=Settu Qty. to Ship, Qty. to Consume eða Qty. to Invoice á línurnar með Data.Records.Set.';
     begin
         Line.ReadIsolation := IsolationLevel::Default;
@@ -169,7 +168,7 @@ codeunit 10076083 "Svc Post Options ori"
                         exit(true);
                 until Line.Next() = 0;
         end;
-        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, DocumentErrors.GetNothingToPostErrorMsg(), 'lines', '', '', NothingNextLbl);
+        Argument.RespondWithError("Bifrost Error Code ori"::PreconditionFailed, NothingToPostErr, 'lines', '', '', NothingNextLbl);
         exit(false);
     end;
 
