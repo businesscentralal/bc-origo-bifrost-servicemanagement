@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Posting previews say what to do about a Business Central refusal (#84)
+
+- `Service.Order.PreviewPost` and `Service.Document.PreviewPost` now answer a `BusinessCentralError` with `parameter` `no`, the document number in `received`, and a `nextStep` (1033 and 1039). For a posting date that is not allowed on a line, the next step names Posting Date on the order or document, User Setup and General Ledger Setup. The error text and `NothingToPreview` are unchanged, as is posting. The help error list of both types says so. No new app object IDs.
+
 ### "Nothing to post" refusal is Icelandic in 1039 (#86)
 
 - `Service.Order.Post` and `Service.Order.PreviewPost` now refuse an order with nothing to post with the app's own text, in English and Icelandic: "There is nothing to post: no line on the order has a quantity for the chosen options." Before, the text was Business Central's own and stayed English when Microsoft's Icelandic language app was not installed. Error code, `parameter` and next step are unchanged; texts from the posting itself are unchanged. No new object IDs.

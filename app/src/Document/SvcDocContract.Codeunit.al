@@ -121,7 +121,10 @@ codeunit 10076100 "Svc Doc Contract ori"
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::MultipleErrors, 'Several parameters are invalid.', 'Correct each returned parameter error.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, 'The caller lacks the required role.', 'Ask an administrator for service write access and, for posting or preview, BIFROST SvcPost ori.'));
         Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, 'The document cannot be processed in its current state.', 'Use an open invoice for shipment collection and correct the reported document condition.'));
-        Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the operation; no partial document changes remain.', 'Correct the reported setup or document and retry.'));
+        if Mode = 'Preview' then
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the posting; its text is returned with parameter no and nothing was posted.', 'Follow nextStep: for a posting date that is not allowed, change Posting Date on the service document or the allowed posting dates in User Setup or General Ledger Setup; otherwise correct what Business Central names. Then preview again.'))
+        else
+            Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::BusinessCentralError, 'Business Central refused the operation; no partial document changes remain.', 'Correct the reported setup or document and retry.'));
         if Mode = 'Preview' then
             Errors.Add(Contract.ErrorEntry("Bifrost Error Code ori"::NothingToPreview, 'The posting preview produced no entries or Business Central found nothing to post.', 'Set Qty. to Ship, Qty. to Consume or Qty. to Invoice on the lines with Data.Records.Set.'));
         if Mode = 'Post' then begin
