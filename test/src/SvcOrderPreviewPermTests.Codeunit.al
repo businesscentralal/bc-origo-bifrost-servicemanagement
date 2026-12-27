@@ -7,7 +7,7 @@ using System.TestLibraries.Security.AccessControl;
 using System.TestLibraries.Utilities;
 
 /// <summary>Proves that Service.Order.PreviewPost shows no posting data to a caller without the rights the preview needs, and that the posting token is not one of them.</summary>
-codeunit 97797 "Svc Order Preview Perm Tst ori"
+codeunit 97721 "Svc Order Preview Perm Tst ori"
 {
     Subtype = Test;
     TestPermissions = Disabled;

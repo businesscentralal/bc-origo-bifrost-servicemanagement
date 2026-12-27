@@ -4,7 +4,7 @@
 
 ### Rights tests for Service.Order.PreviewPost (#78)
 
-- New test codeunit 97797 `Svc Order Preview Perm Tst ori`. A read role and a caller without any service rights are refused with a permission error that shows no preview, totals, entry counts or ledger amounts, and nothing is posted. `BIFROST Full ori` with the native posting sets, but without `BIFROST SvcPost ori`, still gets the preview: a preview is a read type and has no posting gate.
+- New test codeunit 97721 `Svc Order Preview Perm Tst ori`. A read role and a caller without any service rights are refused with a permission error that shows no preview, totals, entry counts or ledger amounts, and nothing is posted. `BIFROST Full ori` with the native posting sets, but without `BIFROST SvcPost ori`, still gets the preview: a preview is a read type and has no posting gate.
 - Tests only: no change in behaviour, texts or translations. The test permission set 97710 `Svc NoGrant Tst ori` includes the new codeunit. No docs impact.
 
 ### PreviewPost help lists NothingToPreview (#81)

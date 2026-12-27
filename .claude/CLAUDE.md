@@ -205,6 +205,7 @@ Story test id 97715 was already occupied on main by `Svc Wrong Type Tests ori` (
 `Service.Order.Post` is named as the planned next step in help. It is emitted in the structured `related` chapter only once issue #7 registers that type; Foundation rejects unknown related message names. This avoids the circular #5 → #7 → #5 source dependency.
 
 | 97720 | codeunit (test helper) | Svc Quote Caller Rollback ori |
+| 97721 | codeunit (test) | Svc Order Preview Perm Tst ori |
 
 The caller-rollback regression verifies that Omit Commit conversion remains committed while a later unrelated caller write rolls back.
 
@@ -487,7 +488,6 @@ Callers need the Bifröst full/write role plus native service contract/document 
 | 97793 | permissionset (test) | Svc Jobs Tst ori |
 | 97794 | permissionset (test) | Svc BC29 Gap Tst ori |
 | 97796 | codeunit (test) | Svc App Status Tests ori |
-| 97797 | codeunit (test) | Svc Order Preview Perm Tst ori |
 
 The periodic-job role tests include native `Service Documents - Edit` through the test-only permission set, in addition to native contract editing. This supplies the interaction-log insertion rights used by standard service document creation; it does not grant the Bifröst posting token.
 
