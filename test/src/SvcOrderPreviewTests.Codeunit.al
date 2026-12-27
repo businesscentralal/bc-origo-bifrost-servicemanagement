@@ -115,6 +115,39 @@ codeunit 97741 "Svc Order Preview Tests ori"
     end;
 
     [Test]
+    procedure Scenario_86_NothingToPost_OwnText_PostAndPreview()
+    begin
+        // Issue #86 | Time: none | Risk: Microsoft's text is English in 1039 without Microsoft's Icelandic app.
+        CheckNothingToPostText('There is nothing to post: no line on the order has a quantity for the chosen options.', 1033);
+        CheckNothingToPostText('Ekkert er til að bóka: engin lína í pöntuninni er með magn fyrir valda kosti.', 1039);
+    end;
+
+    local procedure CheckNothingToPostText(Expected: Text; LanguageId: Integer)
+    var
+        Header: Record "Service Header";
+    begin
+        // All quantities zero with the default options.
+        PostData.CreateOrder(Header);
+        PostData.SetQuantities(Header, 0, 0, 0);
+        AssertNothingToPost(PostData.Preview(Header."No.", '', '', '', LanguageId), Expected);
+        AssertNothingToPost(PostData.Post(Header."No.", '', '', '', 1, LanguageId), Expected);
+
+        // Lines have a quantity to ship, but invoice alone has nothing shipped to work on.
+        Clear(Header);
+        PostData.CreateOrder(Header);
+        Commit();
+        AssertNothingToPost(PostData.Preview(Header."No.", '', '', 'true', LanguageId), Expected);
+        AssertNothingToPost(PostData.Post(Header."No.", '', '', 'true', 1, LanguageId), Expected);
+    end;
+
+    local procedure AssertNothingToPost(Response: JsonObject; Expected: Text)
+    begin
+        Data.AssertRefusal(Response, 'PreconditionFailed');
+        Assert.AreEqual(Expected, Data.TextValue(Response, 'error'), 'The app answers with its own text.');
+        Assert.AreEqual('lines', Data.TextValue(Response, 'parameter'), 'The refusal names the lines.');
+    end;
+
+    [Test]
     procedure Scenario_81_ShipOnly_SameQuantities_PreviewMatchesPost()
     var
         Header: Record "Service Header";
