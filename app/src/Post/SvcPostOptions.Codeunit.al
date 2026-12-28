@@ -1,5 +1,7 @@
 namespace Origo.Bifrost.ServiceManagement;
 
+using Microsoft.Finance.GeneralLedger.Journal;
+using Microsoft.Finance.GeneralLedger.Preview;
 using Microsoft.Sales.Customer;
 using Microsoft.Sales.Receivables;
 using Microsoft.Service.Document;
@@ -17,6 +19,57 @@ codeunit 10076083 "Svc Post Options ori"
         BadFlags: List of [Text];
         CorrectLbl: Label 'Send true or false, or leave the key out.', Comment = 'is-IS=Sendu true eða false, eða slepptu lyklinum.';
         BooleanLbl: Label '%1 must be a JSON boolean.', Comment = '%1 = parameter, is-IS=%1 verður að vera JSON boolean.';
+
+    /// <summary>Answers a failed posting preview. A Business Central refusal gets the parameter and a next step, as a refused posting does.</summary>
+    /// <param name="Argument">Receives the error response.</param>
+    /// <param name="Header">The previewed service order or document.</param>
+    /// <param name="ErrorText">The text of the preview error.</param>
+    /// <param name="NothingToPostNextStep">The next step when the preview found nothing to post.</param>
+    internal procedure RespondPreviewError(var Argument: Record "Message Argument ori"; Header: Record "Service Header"; ErrorText: Text; NothingToPostNextStep: Text)
+    var
+        PostingPreviewHelper: Codeunit "Posting Preview Helper ori";
+        Response: JsonObject;
+        CodeToken: JsonToken;
+        NextStep: Text;
+        OrderDateNextLbl: Label 'Change Posting Date on the service order, or the allowed posting dates in User Setup or General Ledger Setup, and preview again.', Comment = 'is-IS=Breyttu Bókunardags. á þjónustupöntuninni, eða leyfðum bókunardagsetningum í Notandagrunni eða Fjárhagsgrunni, og forskoðaðu aftur.';
+        DocumentDateNextLbl: Label 'Change Posting Date on the service document, or the allowed posting dates in User Setup or General Ledger Setup, and preview again.', Comment = 'is-IS=Breyttu Bókunardags. á þjónustuskjalinu, eða leyfðum bókunardagsetningum í Notandagrunni eða Fjárhagsgrunni, og forskoðaðu aftur.';
+        OtherNextLbl: Label 'Correct the setup or document named by Business Central and preview again. Nothing was posted.', Comment = 'is-IS=Leiðréttu grunninn eða skjalið sem Business Central nefnir og forskoðaðu aftur. Ekkert var bókað.';
+    begin
+        PostingPreviewHelper.RespondWithPreviewError(Argument, ErrorText, NothingToPostNextStep);
+        Response := Argument.GetResponseJson();
+        if not Response.Get('code', CodeToken) then
+            exit;
+        if CodeToken.AsValue().AsText() <> 'BusinessCentralError' then
+            exit;
+        NextStep := OtherNextLbl;
+        if HasDateNotAllowed(Header) then
+            if Header."Document Type" = Header."Document Type"::Order then
+                NextStep := OrderDateNextLbl
+            else
+                NextStep := DocumentDateNextLbl;
+        // A second RespondWithError would collect both into MultipleErrors, so the answer is completed in place.
+        Response.Add('parameter', 'no');
+        Response.Add('received', Header."No.");
+        Response.Add('nextStep', NextStep);
+        Argument.SetResponseJson(Response);
+    end;
+
+    // The same check the posting makes on each typed line, so the answer does not depend on the language of the error text.
+    local procedure HasDateNotAllowed(Header: Record "Service Header"): Boolean
+    var
+        Line: Record "Service Line";
+        CheckLine: Codeunit "Gen. Jnl.-Check Line";
+    begin
+        Line.SetRange("Document Type", Header."Document Type");
+        Line.SetRange("Document No.", Header."No.");
+        Line.SetFilter(Type, '<>%1', Line.Type::" ");
+        Line.SetLoadFields("Posting Date");
+        if Line.FindSet() then
+            repeat
+                if CheckLine.DateNotAllowed(Line."Posting Date", Header."Journal Templ. Name") then
+                    exit(true);
+            until Line.Next() = 0;
+    end;
 
     /// <summary>Reads ship, consume and invoice; a value that is not a JSON boolean is collected as InvalidParameterFormat.</summary>
     /// <param name="Argument">Receives collected format errors.</param>

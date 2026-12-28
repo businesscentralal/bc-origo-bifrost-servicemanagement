@@ -59,7 +59,7 @@ codeunit 10076096 "Svc Doc Preview Impl ori" implements "Msg Interface ori", "Ms
         if not Proc.Preview(Header, PostingPreviewEventHandler, PreviewErrorText) then begin
             if PreviewErrorText = '' then
                 PreviewErrorText := PreviewFailedErr;
-            PostingPreviewHelper.RespondWithPreviewError(Argument, PreviewErrorText, NothingToPostNextLbl);
+            Options.RespondPreviewError(Argument, Header, PreviewErrorText, NothingToPostNextLbl);
             exit;
         end;
         PostingPreviewHelper.GetPreviewFieldNames(PreviewFieldNames);

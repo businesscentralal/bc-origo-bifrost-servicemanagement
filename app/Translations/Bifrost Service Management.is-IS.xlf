@@ -1449,6 +1449,24 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Ekkert var bókað.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Post Options ori - Method RespondBadFlags - NamedType NothingPostedLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4273898622 - Method 2217457565 - NamedType 3552809329" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Posting Date on the service order, or the allowed posting dates in User Setup or General Ledger Setup, and preview again.</source>
+          <target>Breyttu Bókunardags. á þjónustupöntuninni, eða leyfðum bókunardagsetningum í Notandagrunni eða Fjárhagsgrunni, og forskoðaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Breyttu Bókunardags. á þjónustupöntuninni, eða leyfðum bókunardagsetningum í Notandagrunni eða Fjárhagsgrunni, og forskoðaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Post Options ori - Method RespondPreviewError - NamedType OrderDateNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4273898622 - Method 2217457565 - NamedType 2876307698" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Change Posting Date on the service document, or the allowed posting dates in User Setup or General Ledger Setup, and preview again.</source>
+          <target>Breyttu Bókunardags. á þjónustuskjalinu, eða leyfðum bókunardagsetningum í Notandagrunni eða Fjárhagsgrunni, og forskoðaðu aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Breyttu Bókunardags. á þjónustuskjalinu, eða leyfðum bókunardagsetningum í Notandagrunni eða Fjárhagsgrunni, og forskoðaðu aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Post Options ori - Method RespondPreviewError - NamedType DocumentDateNextLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4273898622 - Method 2217457565 - NamedType 3835675547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Correct the setup or document named by Business Central and preview again. Nothing was posted.</source>
+          <target>Leiðréttu grunninn eða skjalið sem Business Central nefnir og forskoðaðu aftur. Ekkert var bókað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leiðréttu grunninn eða skjalið sem Business Central nefnir og forskoðaðu aftur. Ekkert var bókað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Post Options ori - Method RespondPreviewError - NamedType OtherNextLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1303592562 - Method 4006469891 - NamedType 232473427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Service.Order.Post</source>
           <target>Notaðu Service.Order.Post</target>

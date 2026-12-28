@@ -64,7 +64,7 @@ codeunit 10076081 "Svc Order Preview Impl ori" implements "Msg Interface ori", "
         if not Proc.Preview(Header, Ship, Consume, Invoice, PostingPreviewEventHandler, PreviewErrorText) then begin
             if PreviewErrorText = '' then
                 PreviewErrorText := PreviewFailedErr;
-            PostingPreviewHelper.RespondWithPreviewError(Argument, PreviewErrorText, NothingToPostNextLbl);
+            Options.RespondPreviewError(Argument, Header, PreviewErrorText, NothingToPostNextLbl);
             exit;
         end;
         PostingPreviewHelper.GetPreviewFieldNames(PreviewFieldNames);
