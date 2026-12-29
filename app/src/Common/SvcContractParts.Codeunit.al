@@ -190,7 +190,7 @@ codeunit 10076040 "Svc Contract Parts ori"
         Related.Add(Contract.RelatedEntry('Service.Allocation.Allocate', 'Allocate or reallocate a resource on a service order.'));
         Related.Add(Contract.RelatedEntry('Service.Order.Release', 'Release the order for warehouse handling after allocation.'));
         Related.Add(Contract.RelatedEntry('Data.Records.Get', 'Read Service Order Allocation, Service Header and Service Item Line.'));
-        Related.Add(Contract.RelatedEntry('Data.Records.Set', 'Edit Allocated Hours and Allocation Date. Status, Resource No. and Resource Group No. stay on this message type.'));
+        Related.Add(Contract.RelatedEntry('Data.Records.Set', 'Edit Allocated Hours and Allocation Date. Outside setup mode, Status, Resource No. and Resource Group No. stay on this message type.'));
     end;
 
     /// <summary>Shows a plain allocation and a reallocation payload.</summary>

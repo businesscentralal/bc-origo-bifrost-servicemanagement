@@ -279,11 +279,23 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Veldu forða sem vinnur á svæðinu eða sendu acceptOutsideServiceZone = true.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Alloc Check ori - NamedType ZoneNextLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3473617549 - Method 526262857 - NamedType 1618117332" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service management: setup mode also lets Data.Records.Set write Status, Resource No. and Resource Group No. on Service Order Allocation and Loaner No. on Service Item Line (which lends the loaner as Business Central does), within Business Central checks and permissions. A new allocation cannot be inserted: Business Central creates it with the service item line, and you update that row. Another resource or resource group on an Active or Reallocation Needed allocation is refused: use Service.Allocation.Allocate. Still closed: Change Status on Service Contract Header, Release Status on Service Header, the posted quantities on Service Line and the posting marker of this app.</source>
+          <target>Þjónustukerfið: uppsetningarhamur leyfir Data.Records.Set einnig að skrifa Status, Resource No. og Resource Group No. í töflunni Service Order Allocation og Loaner No. í töflunni Service Item Line (sem lánar lánstækið eins og Business Central gerir), innan athugana og heimilda Business Central. Ekki er hægt að stofna nýja úthlutun: Business Central stofnar hana með þjónustuvörulínunni og þú uppfærir þá færslu. Öðrum forða eða forðaflokki er hafnað á úthlutun sem er virk eða þarfnast endurúthlutunar: notaðu Service.Allocation.Allocate. Áfram lokað: Change Status í töflunni Service Contract Header, Release Status í töflunni Service Header, bókað magn í töflunni Service Line og bókunarmerki þessa kerfis.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þjónustukerfið: uppsetningarhamur leyfir Data.Records.Set einnig að skrifa Status, Resource No. og Resource Group No. í töflunni Service Order Allocation og Loaner No. í töflunni Service Item Line (sem lánar lánstækið eins og Business Central gerir), innan athugana og heimilda Business Central. Ekki er hægt að stofna nýja úthlutun: Business Central stofnar hana með þjónustuvörulínunni og þú uppfærir þá færslu. Öðrum forða eða forðaflokki er hafnað á úthlutun sem er virk eða þarfnast endurúthlutunar: notaðu Service.Allocation.Allocate. Áfram lokað: Change Status í töflunni Service Contract Header, Release Status í töflunni Service Header, bókað magn í töflunni Service Line og bókunarmerki þessa kerfis.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Alloc Restrict ori - Method AddSetupModeScope - NamedType ScopeLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3473617549 - Method 2347942955 - NamedType 232473427" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Service.Allocation.Allocate</source>
           <target>Notaðu Service.Allocation.Allocate</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Notaðu Service.Allocation.Allocate</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Alloc Restrict ori - Method AllocationFieldHint - NamedType HintLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3473617549 - Method 710536823 - NamedType 3690466702" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This allocation is already active or needs reallocation, so Data.Records.Set cannot give it another resource or resource group. Use Service.Allocation.Allocate.</source>
+          <target>Þessi úthlutun er þegar virk eða þarfnast endurúthlutunar og því getur Data.Records.Set ekki sett annan forða eða forðaflokk á hana. Notaðu Service.Allocation.Allocate.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þessi úthlutun er þegar virk eða þarfnast endurúthlutunar og því getur Data.Records.Set ekki sett annan forða eða forðaflokk á hana. Notaðu Service.Allocation.Allocate.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Svc Alloc Restrict ori - Method RefuseReallocation - NamedType ReallocationErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2881412534 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Allocates a resource or resource group to a service item line of a service order for a date and a number of hours, or moves the allocation to another resource.</source>

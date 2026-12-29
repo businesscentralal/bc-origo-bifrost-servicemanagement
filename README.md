@@ -101,7 +101,7 @@ Ids 10076130-10076132 and 97780-97783 were taken above the lowest free numbers b
 {"documentNo":"SO000001","resourceNo":"LINA","allocatedHours":2}
 ```
 
-When Service Zones Option is Warning Displayed, a resource outside the order zone is refused unless `acceptOutsideServiceZone` is true. `Data.Records.Set` cannot change `Service Order Allocation` Status, Resource No. or Resource Group No.
+When Service Zones Option is Warning Displayed, a resource outside the order zone is refused unless `acceptOutsideServiceZone` is true. Outside setup mode, `Data.Records.Set` cannot change `Service Order Allocation` Status, Resource No. or Resource Group No. While Foundation setup mode is active for the approved session source, it can write them within Business Central's own checks. It still cannot insert an allocation (update the row Business Central creates with the service item line), and another resource or resource group on an Active or Reallocation Needed row is refused: use `Service.Allocation.Allocate`.
 
 | Id | Object | Name |
 | --- | --- | --- |
@@ -353,7 +353,7 @@ must name the same open loan. The response includes `loanerNo`, `loanerEntryNo`,
 `documentType`, `documentNo`, `serviceItemLineNo`, `dateReceived`, `timeReceived`
 and `lent: false`. Repeating receipt is refused with `PreconditionFailed`.
 
-Use `Service.Loaner.Lend` with `documentNo` + `serviceItemLineNo` (or the line `systemId`) and `loanerNo`. Generic writes of the loaner number are refused with a dedicated-path hint. The operation requires
+Use `Service.Loaner.Lend` with `documentNo` + `serviceItemLineNo` (or the line `systemId`) and `loanerNo`. Outside setup mode, generic writes of the loaner number are refused with a dedicated-path hint. In setup mode, for the approved session source, `Data.Records.Set` writes `Loaner No.` and Business Central lends the loaner as on the page. The operation requires
 full Bifrost access plus native service data permissions. Receipt is a reversible
 write and needs no `expectedCount`. Nothing is deleted. No UI is changed.
 

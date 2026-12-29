@@ -402,6 +402,12 @@ it returned Success and set the field, but created no loan entry in 1033 or 1039
 The condition in #26 therefore requires the dedicated `Service.Loaner.Lend`.
 It validates the new field value through BC, checks availability, and creates loan history.
 
+Setup mode (#94): while `Bifrost Setup Mode ori`.`IsActive()`, the loaner and allocation guards step aside and
+`OnBeforeValidateEvent` subscribers give xRec the previous Loaner No. and Resource Group No., because Foundation
+assigns a value before it validates it. A new resource or group on an Active or Reallocation Needed allocation is
+refused. Contract, release and posting guards stay closed. Tests 97724 (`Svc Setup Mode Tests ori`) and 97795
+(`Svc Setup Mode Run ori`).
+
 | Id | Object | Name |
 | --- | --- | --- |
 | 10076107 | codeunit | Svc Loaner Lend Impl ori |
