@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Setup mode: Data.Records.Set writes allocation and loaner fields (#94)
+
+- While Foundation setup mode is active for the calling, approved session source, `Data.Records.Set` can write Status, Resource No. and Resource Group No. on `Service Order Allocation` and Loaner No. on `Service Item Line`. Outside setup mode nothing changes. Explicit Field Access rows still close the field or table.
+- Loaner No. lends the loaner as Business Central does, with a loaner entry. Date Lent is the work date, and a loaner is still returned with `Service.Loaner.Receive`.
+- A new allocation cannot be inserted with `Data.Records.Set`: Business Central creates it with the service item line, and that row is updated.
+- Another resource or resource group on an Active or Reallocation Needed allocation is refused with a text that names `Service.Allocation.Allocate`.
+- A Nonactive allocation with a date and a resource or resource group becomes Active when it is modified, also when the caller sent Nonactive; the answer carries a `FieldChangedByBC` warning.
+- Without a screen, a resource outside the order's service zone is accepted, because Business Central's question defaults to yes.
+- A Canceled or Reallocation Needed status written this way does not change the repair status of the service item line, as the cancel action on the page does.
+- Change Status on the contract, Release Status on the service header, the posted quantities on the service line and the posting marker stay closed.
+- The setup mode text names the app's scope. New test codeunit 97724 `Svc Setup Mode Tests ori`. No new app object IDs.
+
 ### Users without the app's permission sets can use the generic data types again (#83)
 
 - With Service Management installed, a user without `BIFROST Svc ori`, for example a dashboard viewer, got "the current permissions prevented the action" naming `Svc Post Restrict ori` on `Data.Records.Get` and on dashboard data sources. The five codeunits that subscribe to `Message Argument ori` (10076045, 10076064, 10076084, 10076109, 10076158) now have `InherentPermissions = X` and `InherentEntitlements = X`.
