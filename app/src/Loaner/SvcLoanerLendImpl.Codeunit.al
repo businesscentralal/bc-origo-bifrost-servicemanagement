@@ -182,7 +182,7 @@ codeunit 10076107 "Svc Loaner Lend Impl ori" implements "Msg Interface ori", "Ms
     /// <summary>Explains the loaner scope and transaction semantics.</summary>
     procedure GetNotes(var Notes: Text): Boolean
     begin
-        Notes := 'Use Service.Loaner.Lend to lend and Service.Loaner.Receive to receive. Generic field writes cannot change the loaner number. No expectedCount is needed. Omit Commit keeps the caller transaction. Every supplied identifier must identify the same order line.';
+        Notes := 'Use Service.Loaner.Lend to lend and Service.Loaner.Receive to receive. Outside setup mode, generic field writes cannot change the loaner number. No expectedCount is needed. Omit Commit keeps the caller transaction. Every supplied identifier must identify the same order line.';
         exit(true);
     end;
 
