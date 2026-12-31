@@ -70,6 +70,8 @@ codeunit 97715 "Svc Wrong Type Tests ori"
         Header: Record "Service Header";
         Request: JsonObject;
         Response: JsonObject;
+        QuoteRefusalEnuTok: Label 'Service document %1 is not an Order (actual type: Quote).', Comment = '%1 = document number', Locked = true;
+        QuoteRefusalIslTok: Label 'Þjónustuskjal %1 er ekki pöntun (raunveruleg gerð: %2).', Comment = '%1 = document number, %2 = document type caption', Locked = true;
     begin
         Data.CreateHeader(Header, Header."Document Type"::Quote);
         Request.Add('systemId', Format(Header.SystemId, 0, 4));
@@ -78,13 +80,13 @@ codeunit 97715 "Svc Wrong Type Tests ori"
         Response := Data.Invoke(MessageType, Request, '', 1033, false);
         Data.AssertRefusal(Response, 'InvalidParameter');
         AssertStructuredFields(Response);
-        Assert.AreEqual(StrSubstNo('Service document %1 is not an Order (actual type: Quote).', Header."No."), Data.TextValue(Response, 'error'), 'English refusal.');
+        Assert.AreEqual(StrSubstNo(QuoteRefusalEnuTok, Header."No."), Data.TextValue(Response, 'error'), 'English refusal.');
         Assert.AreEqual('Send the No. or SystemId of a service order.', Data.TextValue(Response, 'nextStep'), 'English recovery.');
 
         Response := Data.Invoke(MessageType, Request, '', 1039, false);
         Data.AssertRefusal(Response, 'InvalidParameter');
         AssertStructuredFields(Response);
-        Assert.AreEqual(StrSubstNo('Þjónustuskjal %1 er ekki pöntun (raunveruleg gerð: %2).', Header."No.", 'Tilboð'), Data.TextValue(Response, 'error'), 'Icelandic refusal uses the base caption.');
+        Assert.AreEqual(StrSubstNo(QuoteRefusalIslTok, Header."No.", 'Tilboð'), Data.TextValue(Response, 'error'), 'Icelandic refusal uses the base caption.');
         Assert.AreEqual('Sendu númer eða SystemId þjónustupöntunar.', Data.TextValue(Response, 'nextStep'), 'Icelandic recovery is unchanged.');
         Assert.IsFalse(Data.TextValue(Response, 'error').Contains('Quote'), 'Icelandic text must not keep the English enum name.');
 

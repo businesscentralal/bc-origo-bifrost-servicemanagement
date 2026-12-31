@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Maintenance (#96)
+
+- The build runs CodeCop and UICop on the app and the test app, and their warnings are fixed. No app object changes.
+
 ### Setup mode: Data.Records.Set writes allocation and loaner fields (#94)
 
 - While Foundation setup mode is active for the calling, approved session source, `Data.Records.Set` can write Status, Resource No. and Resource Group No. on `Service Order Allocation` and Loaner No. on `Service Item Line`. Outside setup mode nothing changes. Explicit Field Access rows still close the field or table.
