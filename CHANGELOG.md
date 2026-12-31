@@ -4,7 +4,7 @@
 
 ### Maintenance (#96)
 
-- The build runs CodeCop and UICop on the app and the test app, and their warnings are fixed. No app object changes.
+- The build runs CodeCop and UICop on the app and the test app, and their warnings are fixed. Behaviour does not change.
 
 ### Setup mode: Data.Records.Set writes allocation and loaner fields (#94)
 
