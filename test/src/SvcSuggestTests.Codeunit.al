@@ -276,10 +276,11 @@ codeunit 97780 "Svc Suggest Tests ori"
     var
         Token: JsonToken;
         Entry: JsonObject;
+        ResourceAtRankTok: Label 'Resource at rank %1.', Comment = '%1 = rank', Locked = true;
     begin
         Resources.Get(Index, Token);
         Entry := Token.AsObject();
-        Assert.AreEqual(ResourceNo, Data.TextValue(Entry, 'resourceNo'), StrSubstNo('Resource at rank %1.', Index + 1));
+        Assert.AreEqual(ResourceNo, Data.TextValue(Entry, 'resourceNo'), StrSubstNo(ResourceAtRankTok, Index + 1));
         Assert.AreEqual(GroupNo, Data.TextValue(Entry, 'resourceGroupNo'), 'Resource group.');
         Assert.AreEqual(IsQualified, BoolValue(Entry, 'qualified'), 'qualified of ' + ResourceNo);
         Assert.AreEqual(InZone, BoolValue(Entry, 'inServiceZone'), 'inServiceZone of ' + ResourceNo);

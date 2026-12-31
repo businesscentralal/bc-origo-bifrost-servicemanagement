@@ -174,7 +174,7 @@ codeunit 10076102 "Svc Inv Shipment Proc ori"
     local procedure FindInvoice(var Argument: Record "Message Argument ori"; Request: JsonObject; var Header: Record "Service Header"; var Created: Boolean): Boolean
     var
         Customer: Record Customer;
-        TempLookupArgument: Record "Message Argument ori";
+        TempLookupArgument: Record "Message Argument ori" temporary;
         Lookup: Codeunit "Svc Document Lookup ori";
         Identity: JsonObject;
         Token: JsonToken;

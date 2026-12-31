@@ -292,6 +292,7 @@ codeunit 97775 "Svc Contract Lifecycle Tst ori"
         GainLoss: Record "Contract Gain/Loss Entry";
         Invoice: Record "Service Header";
         Ledger: Record "Service Ledger Entry";
+        RecordCountsTok: Label 'filed %1, gain/loss %2, invoices %3, ledger %4', Comment = '%1 = filed contracts, %2 = gain/loss entries, %3 = invoices, %4 = service ledger entries', Locked = true;
     begin
         Filed.SetRange("Contract No.", Header."Contract No.");
         GainLoss.SetRange("Contract No.", Header."Contract No.");
@@ -299,7 +300,7 @@ codeunit 97775 "Svc Contract Lifecycle Tst ori"
         // The owned customer has no other contract; this also finds an invoice that lost its contract number.
         Invoice.SetRange("Customer No.", Header."Customer No.");
         Ledger.SetRange("Service Contract No.", Header."Contract No.");
-        exit(StrSubstNo('filed %1, gain/loss %2, invoices %3, ledger %4', Filed.Count(), GainLoss.Count(), Invoice.Count(), Ledger.Count()));
+        exit(StrSubstNo(RecordCountsTok, Filed.Count(), GainLoss.Count(), Invoice.Count(), Ledger.Count()));
     end;
 
     local procedure ResponseText(Response: JsonObject): Text

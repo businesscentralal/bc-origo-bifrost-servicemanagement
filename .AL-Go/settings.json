@@ -49,6 +49,14 @@
       }
     }
   ],
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "enableCodeAnalyzersOnTestApps": true,
+  "alpaca": {
+    "enableCodeCopForTestApps": true,
+    "enableUICopForTestApps": true,
+    "enableAppSourceCopForTestApps": false
+  },
   "fullBuildPatterns": [
     ".AL-Go/settings.json",
     ".AL-Go/*.ps1",
