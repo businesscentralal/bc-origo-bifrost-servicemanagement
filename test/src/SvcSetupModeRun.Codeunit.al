@@ -182,7 +182,7 @@ codeunit 97795 "Svc Setup Mode Run ori"
         LoanerData.Create(Line, Loaner);
         LoanerData.Create(OtherLine, Other);
         Blocked.Init();
-        Blocked."No." := CopyStr('X26B' + CopyStr(Loaner."No.", 5), 1, 20);
+        Blocked."No." := CopyStr('X26Z' + CopyStr(Loaner."No.", 5), 1, 20);
         Blocked.Description := 'Owned loaner test';
         Blocked.Blocked := true;
         Blocked.Insert();
