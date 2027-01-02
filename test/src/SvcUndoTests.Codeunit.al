@@ -160,6 +160,63 @@ codeunit 97751 "Svc Undo Tests ori"
     end;
 
     [Test]
+    procedure Scenario_AskFirstExample_ShipmentUndo_HasRealAnswerKeys()
+    begin
+        CheckAskFirstExample('Service.Shipment.Undo', false);
+    end;
+
+    [Test]
+    procedure Scenario_AskFirstExample_ConsumptionUndo_HasRealAnswerKeys()
+    begin
+        CheckAskFirstExample('Service.Consumption.Undo', true);
+    end;
+
+    local procedure CheckAskFirstExample(TypeName: Text; Consumption: Boolean)
+    var
+        Header: Record "Service Header";
+        NoLineNos: List of [Integer];
+        Example: JsonObject;
+        Response: JsonObject;
+        Token: JsonToken;
+        ExampleToken: JsonToken;
+        ShipmentNo: Code[20];
+        LanguageId: Integer;
+        Found: Boolean;
+    begin
+        ShipmentNo := UndoData.ShipOrder(Header, Consumption);
+        foreach LanguageId in LanguageIds() do begin
+            Found := false;
+            Data.HelpRow(false, TypeName, LanguageId).Get('examples', Token);
+            foreach ExampleToken in Token.AsArray() do
+                if Data.TextValue(ExampleToken.AsObject(), 'title') = 'Ask first (no expectedCount)' then begin
+                    ExampleToken.AsObject().Get('response', Token);
+                    Example := Token.AsObject();
+                    Found := true;
+                end;
+            Assert.IsTrue(Found, 'The help has the ask-first example.');
+            Response := UndoData.Send(Consumption, UndoData.Build(ShipmentNo, NoLineNos, 0), LanguageId);
+            UndoData.AssertRefusedNothingPosted(Response, 'ConfirmationRequired', ShipmentNo);
+            AssertSameKeys(Example, Response);
+        end;
+    end;
+
+    local procedure LanguageIds() Result: List of [Integer]
+    begin
+        Result.Add(1033);
+        Result.Add(1039);
+    end;
+
+    local procedure AssertSameKeys(Example: JsonObject; Response: JsonObject)
+    var
+        KeyName: Text;
+    begin
+        foreach KeyName in Example.Keys() do
+            Assert.IsTrue(Response.Contains(KeyName), 'The example shows a key the answer does not have: ' + KeyName);
+        foreach KeyName in Response.Keys() do
+            Assert.IsTrue(Example.Contains(KeyName), 'The example lacks a key of the answer: ' + KeyName);
+    end;
+
+    [Test]
     procedure Scenario_AC03_WrongCount_ConfirmationMismatch()
     var
         Header: Record "Service Header";

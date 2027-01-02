@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Help: the "Ask first" example of the undo types (#98)
+
+- The help of `Service.Shipment.Undo` and `Service.Consumption.Undo` showed a `count` field in the "Ask first" answer. The example now has the fields of the real refusal: `status`, `code`, `error`, `parameter`, `expected`, `nextStep` and `hint`. Behaviour does not change. No new object IDs.
+
 ### Maintenance (#96)
 
 - The build runs CodeCop and UICop on the app and the test app, and their warnings are fixed. Behaviour does not change.

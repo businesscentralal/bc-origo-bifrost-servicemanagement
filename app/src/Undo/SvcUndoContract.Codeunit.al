@@ -166,7 +166,7 @@ codeunit 10076093 "Svc Undo Contract ori"
         Examples.Add(Contract.Example('Undo one line', '{"type":"' + TypeName + '","data":{"documentNo":"SVC-SHIP1","lineNos":[10000],"expectedCount":1}}',
             '{"status":"Success","documentNo":"SVC-SHIP1","serviceOrderNo":"SVC-ORDER1","reversedLineNos":[10000],"reversedCount":1,"lines":[{"lineNo":10000,"type":"Item","no":"1000","quantity":2,"correctionLineNo":15000,"orderLineNo":10000,"quantityShipped":0,"quantityConsumed":0,"outstandingQuantity":2,"qtyToShip":2,"qtyToConsume":0}]}'));
         Examples.Add(Contract.Example('Undo every line that can be undone', '{"type":"' + TypeName + '","data":{"documentNo":"SVC-SHIP1","expectedCount":1}}', '{"status":"Success","documentNo":"SVC-SHIP1","reversedCount":2}'));
-        Examples.Add(Contract.Example('Ask first (no expectedCount)', '{"type":"' + TypeName + '","data":{"documentNo":"SVC-SHIP1"}}', '{"status":"Error","code":"ConfirmationRequired","count":1}'));
+        Examples.Add(Contract.Example('Ask first (no expectedCount)', '{"type":"' + TypeName + '","data":{"documentNo":"SVC-SHIP1"}}', '{"status":"Error","code":"ConfirmationRequired","error":"This call cannot be undone and was not run. It would affect 1 (service shipment SVC-SHIP1, lines 10000). Nothing was changed.","parameter":"expectedCount","expected":"1","nextStep":"Send the same request again with expectedCount set to 1.","hint":"For usage details, call \"Help.Implementation.Get\" with subject \"' + TypeName + '\"."}'));
     end;
 
     /// <summary>Returns the shared notes.</summary>
